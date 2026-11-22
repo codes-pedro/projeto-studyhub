@@ -21,3 +21,6 @@ replay_pid*
 target/
 .idea/
 *.iml
+
+.env
+!.env.example
