@@ -18,7 +18,7 @@ public class StudyHubApp extends Application {
 
         stage.setTitle("StudyHub");
         stage.setScene(scene);
-        stage.setResizable(false);
+        stage.setResizable(true);
         stage.show();
     }
 }

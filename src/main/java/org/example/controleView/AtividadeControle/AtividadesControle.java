@@ -1,8 +1,9 @@
-package org.example.controleView;
+package org.example.controleView.AtividadeControle;
 
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.event.ActionEvent;
+import org.example.controleView.Navegacao;
 
 public class AtividadesControle {
 
@@ -41,4 +42,3 @@ public class AtividadesControle {
     }
 
 }
-
