@@ -1,74 +1,133 @@
 package org.example.controleView.AtividadeControle;
 
 import javafx.fxml.FXML;
-import javafx.scene.Node;
-import javafx.event.ActionEvent;
-import org.example.controleView.Navegacao;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import java.io.IOException;
+
+import org.example.controleView.Navegacao;
 
 public class AtividadesControle {
 
     @FXML
+    private VBox listaAtividades;
+
+    @FXML
     private void abrir() {
-        System.out.println("Botao adicionar clicado");
+
         try {
+
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/view/componentesView/AdicionarAtividade.fxml")
             );
 
             Parent root = loader.load();
 
+            NovaAtividadeControle controle = loader.getController();
+            controle.setAoSalvar(this::adicionarCard);
+
             Stage janela = new Stage();
-            janela.setTitle("Adicionar atividade");
+            janela.setTitle("Nova atividade");
             janela.initModality(Modality.APPLICATION_MODAL);
             janela.setScene(new Scene(root));
             janela.setResizable(false);
             janela.showAndWait();
 
-        } catch (IOException e) {
+        } catch (Exception e) {
             e.printStackTrace();
+            mostrarErro("Não foi possível abrir a janela de atividades.");
         }
     }
 
+
+    private void adicionarCard(String[] dados) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/view/componentesView/AtividadeAdicionada.fxml"
+                    )
+            );
+
+            Node card = loader.load();
+
+            AtividadeAdicionadaControle controle = loader.getController();
+
+            controle.preencherAtividade(
+                    dados[0],
+                    "Atividade acadêmica",
+                    dados[1],
+                    dados[2],
+                    dados[3],
+                    "Normal",
+                    "Pendente"
+            );
+
+            listaAtividades.getChildren().add(card);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarErro("Não foi possível adicionar o card.");
+        }
+    }
+
+
+    // NAVEGAÇÃO ENTRE AS TELAS
+
     @FXML
-    private void abrirInicio(ActionEvent event) {
-        Navegacao.trocarTela("/view/Inicio.fxml",
-                (Node) event.getSource());
+    private void abrirInicio() {
+        navegar("/view/Inicio.fxml");
     }
 
     @FXML
-    private void abrirDisciplinas(ActionEvent event) {
-        Navegacao.trocarTela("/view/Disciplinas.fxml",
-                (Node) event.getSource());
+    private void abrirDisciplinas() {
+        navegar("/view/Disciplinas.fxml");
     }
 
     @FXML
-    private void abrirHorarios(ActionEvent event) {
-        Navegacao.trocarTela("/view/Horarios.fxml",
-                (Node) event.getSource());
+    private void abrirHorarios() {
+        navegar("/view/Horarios.fxml");
     }
 
     @FXML
-    private void abrirNotas(ActionEvent event) {
-        Navegacao.trocarTela("/view/Notas.fxml",
-                (Node) event.getSource());
+    private void abrirNotas() {
+        navegar("/view/Notas.fxml");
     }
 
     @FXML
-    private void abrirAtividades(ActionEvent event) {
+    private void abrirAtividades() {
+        navegar("/view/Atividades.fxml");
     }
 
     @FXML
-    private void abrirPerfil(ActionEvent event) {
-        Navegacao.trocarTela("/view/MeuPerfil.fxml",
-                (Node) event.getSource());
+    private void abrirPerfil() {
+        navegar("/view/Perfil.fxml");
     }
 
-    public void adicionarCard(String titulo, String disciplina, String tipo, String data) {
+
+    // MÉTODO AUXILIAR DE NAVEGAÇÃO
+
+    private void navegar(String caminho) {
+
+        Navegacao.trocarTela(caminho, listaAtividades);
     }
+
+
+    // MENSAGEM DE ERRO
+
+    private void mostrarErro(String mensagem) {
+
+        Alert alerta = new Alert(Alert.AlertType.ERROR);
+
+        alerta.setTitle("Erro");
+        alerta.setHeaderText("Problema ao executar operação");
+        alerta.setContentText(mensagem);
+
+        alerta.showAndWait();
+    }
+
 }

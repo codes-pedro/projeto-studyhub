@@ -1,14 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
+<VBox prefWidth="420.0"
+      minWidth="420.0"
+      prefHeight="140.0"
+      minHeight="140.0"
+      spacing="8.0"
+      style="-fx-background-color: white;
+             -fx-background-radius: 12;
+             -fx-border-color: #E5E0ED;
+             -fx-border-radius: 12;"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.controleView.AtividadeControle.AtividadeAdicionadaControle">
 
-</AnchorPane>
+    <padding>
+        <Insets top="12" right="15" bottom="12" left="15"/>
+    </padding>
+
+    <Label fx:id="tituloLabel"
+           text="Título"
+           wrapText="true"
+           style="-fx-font-size: 16px;
+                  -fx-font-weight: bold;
+                  -fx-text-fill: #333333;"/>
+
+    <Label fx:id="descricaoLabel"
+           text="Descrição da atividade"
+           wrapText="true"
+           style="-fx-text-fill: #555555;"/>
+
+    <HBox spacing="12.0" alignment="CENTER_LEFT">
+        <Label fx:id="disciplinaLabel"
+               text="Disciplina: Java"
+               style="-fx-text-fill: #555555;"/>
+
+        <Label fx:id="tipoLabel"
+               text="Tipo: Trabalho"
+               style="-fx-text-fill: #555555;"/>
+    </HBox>
+
+    <Label fx:id="dataLabel"
+           text="Entrega: 15/12/2026"
+           style="-fx-text-fill: #555555;"/>
+
+</VBox>
