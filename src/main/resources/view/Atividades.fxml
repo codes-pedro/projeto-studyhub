@@ -46,30 +46,6 @@
                <padding>
                   <Insets bottom="6.0" left="2.0" right="2.0" top="2.0" />
                </padding>
-               <children>
-
-                  <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 8;">
-                     <padding>
-                        <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
-                     </padding>
-                     <children>
-                        <CheckBox mnemonicParsing="false" />
-                        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
-                           <children>
-                              <Label style="-fx-font-weight: bold; -fx-font-size: 13px;" text="Titulo" />
-                              <HBox spacing="6.0">
-                                 <children>
-                                    <Label style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-background-radius: 10; -fx-padding: 2 8 2 8; -fx-font-size: 10px;" text="Disciplina" />
-                                    <Label style="-fx-background-color: #10B981; -fx-text-fill: white; -fx-background-radius: 10; -fx-padding: 2 8 2 8; -fx-font-size: 10px;" text="Tipo" />
-                                 </children>
-                              </HBox>
-                           </children>
-                        </VBox>
-                        <Label style="-fx-font-size: 11px;" text="Entrega: 10/12" />
-                        <Button mnemonicParsing="false" style="-fx-background-color: transparent; -fx-cursor: hand;" text="✎" />
-                     </children>
-                  </HBox>
-               </children>
             </VBox>
          </content>
       </ScrollPane>
