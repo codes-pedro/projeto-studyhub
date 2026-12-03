@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="270.0" prefWidth="320.0" style="-fx-background-color: #ffffff; -fx-border-color: #9364E8; -fx-border-width: 1.5;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controleView.AdicionarHorarioControle">
+    <children>
+        <Label layoutX="24.0" layoutY="16.0" style="-fx-text-fill: #1c1c1e; -fx-font-size: 14px; -fx-font-weight: bold;" text="Novo Horário" />
+        <Button layoutX="282.0" layoutY="12.0" onAction="#fecharJanela" style="-fx-background-color: transparent; -fx-text-fill: #666666; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand;" text="X" />
+
+        <Label layoutX="24.0" layoutY="48.0" style="-fx-text-fill: #444444; -fx-font-size: 11px;" text="Título" />
+        <TextField fx:id="txtTitulo" layoutX="24.0" layoutY="66.0" prefHeight="26.0" prefWidth="272.0" promptText="Ex: Programação Orientada a Objetos" style="-fx-background-color: #e3e3e3; -fx-text-fill: #1c1c1e; -fx-background-radius: 5;" />
+
+        <Label layoutX="24.0" layoutY="100.0" style="-fx-text-fill: #444444; -fx-font-size: 11px;" text="Dia da semana" />
+        <ComboBox fx:id="cbDiaSemana" layoutX="24.0" layoutY="118.0" prefHeight="26.0" prefWidth="130.0" promptText="Segunda-feira" style="-fx-background-color: #e3e3e3; -fx-background-radius: 5;" />
+
+        <Label layoutX="166.0" layoutY="100.0" style="-fx-text-fill: #444444; -fx-font-size: 11px;" text="Horário" />
+        <TextField fx:id="txtHorario" layoutX="166.0" layoutY="118.0" prefHeight="26.0" prefWidth="130.0" promptText="19:00 – 20:40" style="-fx-background-color: #e3e3e3; -fx-text-fill: #1c1c1e; -fx-background-radius: 5;" />
+
+        <Label layoutX="24.0" layoutY="152.0" style="-fx-text-fill: #444444; -fx-font-size: 11px;" text="Informação / Observação" />
+        <TextField fx:id="txtObservacao" layoutX="24.0" layoutY="170.0" prefHeight="26.0" prefWidth="272.0" promptText="Ex: Sala 04" style="-fx-background-color: #e3e3e3; -fx-text-fill: #1c1c1e; -fx-background-radius: 5;" />
+
+        <Button layoutX="100.0" layoutY="220.0" onAction="#salvarHorario" prefHeight="28.0" prefWidth="120.0" style="-fx-background-color: #9364E8; -fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" text="Salvar" />
+    </children>
+</AnchorPane>
