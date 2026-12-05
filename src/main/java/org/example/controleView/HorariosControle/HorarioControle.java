@@ -1,7 +1,5 @@
-package org.example.controleView;
+package org.example.controleView.HorariosControle;
 
-import org.example.controleView.HorariosControle.AdicionarHorarioControle;
-import org.example.controleView.HorariosControle.EditarHorarioControle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -14,6 +12,7 @@ import javafx.scene.control.Label;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
+import org.example.controleView.Navegacao;
 
 import java.io.IOException;
 import java.time.DayOfWeek;

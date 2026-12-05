@@ -5,7 +5,7 @@
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="186.0" prefWidth="403.0" style="-fx-background-color: #ffffff; -fx-border-color: #9364E8; -fx-border-width: 1.5;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.studyhub.controller.AdicionarDisciplinaController">
+<AnchorPane prefHeight="186.0" prefWidth="403.0" style="-fx-background-color: #ffffff; -fx-border-color: #9364E8; -fx-border-width: 1.5;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controleView.DisciplinaAdicionadaControle">
    <children>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#b8bfc6" height="89.0" layoutY="185.0" stroke="TRANSPARENT" strokeType="INSIDE" width="400.0" />
       <Label layoutX="25.0" layoutY="204.0" text="Disciplina">
