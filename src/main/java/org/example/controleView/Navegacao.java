@@ -14,6 +14,8 @@ public class Navegacao {
     public static void trocarTela(String caminho, Node componente) {
         try {
             URL arquivo = Navegacao.class.getResource(caminho);
+            System.out.println("Caminho procurado: " + caminho);
+            System.out.println("Arquivo encontrado: " + arquivo);
 
             if (arquivo == null) {
                 throw new IllegalArgumentException(

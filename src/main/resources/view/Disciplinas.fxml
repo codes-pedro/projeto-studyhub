@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane fx:id="paneDisciplinas"
+            prefHeight="400.0"
+            prefWidth="600.0"
+            style="-fx-background-color: #e3e3e3;"
+            xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.controleView.DisciplinaControle.DisciplinasControle">
+
+    <children>
+
+        <Rectangle fill="#9364E8"
+                   height="400.0"
+                   layoutX="0.0"
+                   layoutY="0.0"
+                   width="110.0"/>
+
+        <Label layoutX="16.0"
+               layoutY="22.0"
+               style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"
+               text="S T U D Y&#10;H U B">
+            <font>
+                <Font name="Microsoft Sans Serif" size="12.0"/>
+            </font>
+        </Label>
+
+        <Button alignment="BASELINE_LEFT"
+                layoutX="12.0" layoutY="85.0"
+                onAction="#abrirInicio"
+                prefWidth="88.0"
+                style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 11px;"
+                text="Início"/>
+
+        <Button alignment="BASELINE_LEFT"
+                layoutX="12.0" layoutY="115.0"
+                onAction="#abrirDisciplinas"
+                prefWidth="88.0"
+                style="-fx-background-color: #7A4CD1; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-background-radius: 4;"
+                text="Disciplinas"/>
+
+        <Button alignment="BASELINE_LEFT"
+                layoutX="12.0" layoutY="145.0"
+                onAction="#abrirHorarios"
+                prefWidth="88.0"
+                style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 11px;"
+                text="Horários"/>
+
+        <Button alignment="BASELINE_LEFT"
+                layoutX="12.0" layoutY="175.0"
+                onAction="#abrirNotas"
+                prefWidth="88.0"
+                style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 11px;"
+                text="Notas"/>
+
+        <Button alignment="BASELINE_LEFT"
+                layoutX="12.0" layoutY="205.0"
+                onAction="#abrirAtividades"
+                prefWidth="88.0"
+                style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 11px;"
+                text="Atividades"/>
+
+        <Label layoutX="130.0"
+               layoutY="22.0"
+               style="-fx-text-fill: #000000; -fx-font-size: 20px; -fx-font-weight: bold;"
+               text="Minhas Disciplinas"/>
+
+        <Button layoutX="524.0"
+                layoutY="22.0"
+                prefHeight="26.0"
+                prefWidth="50.0"
+                onAction="#abrirCadastro"
+                style="-fx-background-color: #9364E8; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 5;"
+                text="+"/>
+
+        <TextField fx:id="txtBuscar"
+                   layoutX="130.0"
+                   layoutY="62.0"
+                   prefHeight="28.0"
+                   prefWidth="444.0"
+                   promptText="Buscar disciplinas..."
+                   onKeyReleased="#pesquisarDisciplina"
+                   style="-fx-background-color: #ffffff; -fx-prompt-text-fill: #75599d; -fx-text-fill: #75599d; -fx-background-radius: 5; -fx-font-size: 11px;"/>
+
+        <ScrollPane layoutX="130.0"
+                    layoutY="105.0"
+                    prefWidth="444.0"
+                    prefHeight="270.0"
+                    fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    vbarPolicy="AS_NEEDED"
+                    style="-fx-background-color: transparent;">
+
+            <content>
+                <VBox fx:id="listaDisciplinas"
+                      spacing="12.0"
+                      prefWidth="420.0"
+                      style="-fx-background-color: transparent;"/>
+            </content>
+
+        </ScrollPane>
+
+        <Label fx:id="lblSemDisciplinas"
+               layoutX="280.0"
+               layoutY="200.0"
+               style="-fx-text-fill: #000000; -fx-font-size: 10px; -fx-font-weight: bold;"
+               text="Você ainda não possui disciplinas."
+               textAlignment="CENTER"
+               textFill="#9e9c9c">
+            <font>
+                <Font name="System Bold" size="18.0"/>
+            </font>
+        </Label>
+
+    </children>
+</AnchorPane>
