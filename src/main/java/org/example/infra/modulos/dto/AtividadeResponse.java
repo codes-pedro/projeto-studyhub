@@ -6,11 +6,12 @@ public record AtividadeResponse(
 		
 		Long id,
 		String titulo,
-		String descricao,
 		String tipo,
 		boolean status,
 		Long idDisciplina,
-		LocalDate dataEntrega
+		String nomeDiscicplina,
+		LocalDate dataEntrega,
+		String prioridade
 
 ) 
 {

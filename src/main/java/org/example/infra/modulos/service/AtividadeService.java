@@ -1,9 +1,15 @@
 package org.example.infra.modulos.service;
+import java.util.concurrent.atomic.AtomicLong;
+import org.example.infra.modulos.dominio.Atividades;
+import java.util.ArrayList;
 import java.util.List;
 import org.example.infra.modulos.dto.AtividadeRequest;
 import org.example.infra.modulos.dto.AtividadeResponse;
 
 public class AtividadeService {
+	
+	private final List<Atividades> atividades = new ArrayList<>();
+	private final AtomicLong proximoId = new AtomicLong(1);
 	
 	public AtividadeResponse criarAtividade(AtividadeRequest req ) {
 		// validação dos atributos das atividades
@@ -21,7 +27,7 @@ public class AtividadeService {
 		return null;
 	}
 	
-	public AtividadeResponse modificarAtividade(Long id, AtividadeRequest req) {
+	public AtividadeResponse alterarAtividade(Long id, AtividadeRequest req) {
 		
 		if (id == null) {
 			throw new IllegalArgumentException("A o id da atividade é obrigátorio");
@@ -46,7 +52,7 @@ public class AtividadeService {
 		}
 	}
 	
-	public List<AtividadeResponse> ListarAtividades(Boolean status) {
+	public List<AtividadeResponse> listarAtividades(Boolean status) {
 		return null;
 		
 	}

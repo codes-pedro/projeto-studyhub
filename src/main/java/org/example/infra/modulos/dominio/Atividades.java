@@ -6,20 +6,20 @@ public class Atividades {
 	
 	private Long id;
 	private String titulo;
-	private String descricao;
 	private String tipo;
 	private boolean status;
 	private Long idDisciplina;
 	private LocalDate dataEntrega;
+	private String prioridade;
 	
-	public Atividades(Long id, String titulo, String descricao, String tipo, boolean status, Long idDisciplina, LocalDate dataEntrega) {
+	public Atividades(Long id, String titulo, String tipo, boolean status, Long idDisciplina, LocalDate dataEntrega, String prioridade) {
 		this.id = id;
 		this.titulo = titulo;
-		this.descricao = descricao;
 		this.tipo = tipo;
 		this.status = status;
 		this.idDisciplina = idDisciplina;
 		this.dataEntrega = dataEntrega;
+		this.prioridade = prioridade;
 	}
 
 	public Long getId() {
@@ -32,14 +32,6 @@ public class Atividades {
 
 	public void setTitulo(String titulo) {
 		this.titulo = titulo;
-	}
-
-	public String getDescricao() {
-		return descricao;
-	}
-
-	public void setDescricao(String descricao) {
-		this.descricao = descricao;
 	}
 
 	public String getTipo() {
@@ -74,6 +66,11 @@ public class Atividades {
 		this.dataEntrega = dataEntrega;
 	}
 	
+	public String getPrioridade() {
+		return prioridade;
+	}
 	
-
+	public void setPrioridade(String prioridade) {
+		this.prioridade = prioridade;
+	}	
 }
