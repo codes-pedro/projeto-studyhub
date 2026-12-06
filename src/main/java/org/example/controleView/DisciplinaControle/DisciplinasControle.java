@@ -1,10 +1,11 @@
-package org.example.controleView;
+package org.example.controleView.DisciplinaControle;
 
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.event.ActionEvent;
+import org.example.controleView.Navegacao;
 
-public class PerfilControle {
+public class DisciplinasControle {
 
     @FXML
     private void abrirInicio(ActionEvent event) {
@@ -14,8 +15,6 @@ public class PerfilControle {
 
     @FXML
     private void abrirDisciplinas(ActionEvent event) {
-        Navegacao.trocarTela("/view/Disciplinas.fxml",
-                (Node) event.getSource());
     }
 
     @FXML
@@ -34,10 +33,6 @@ public class PerfilControle {
     private void abrirAtividades(ActionEvent event) {
         Navegacao.trocarTela("/view/Atividades.fxml",
                 (Node) event.getSource());
-    }
-
-    @FXML
-    private void abrirPerfil(ActionEvent event) {
     }
 }
 

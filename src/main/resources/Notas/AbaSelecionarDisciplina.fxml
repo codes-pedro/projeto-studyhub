@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Line?>
+
+<AnchorPane fx:id="paneDropdown" prefHeight="110.0" prefWidth="180.0" style="-fx-background-color: #ffffff; -fx-border-color: #9364E8; -fx-border-width: 1.5;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controleView.ControleNotas.SelecionarDisciplinaControle">
+    <children>
+        <Line endX="170.0" layoutX="0.0" layoutY="54.0" startX="10.0" stroke="#555259" />
+    </children>
+</AnchorPane>
