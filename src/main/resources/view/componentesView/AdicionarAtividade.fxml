@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER_LEFT" spacing="12.0"
+      prefWidth="380.0"
+      style="-fx-background-color: #e3e3e3;"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.controleView.AtividadeControle.NovaAtividadeControle">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Adicionar atividade"
+           style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <Label text="Título"/>
+    <TextField fx:id="txtTitulo"
+               promptText="Nome da atividade"/>
+
+    <Label text="Disciplina"/>
+    <TextField fx:id="txtDisciplina"
+               promptText="Nome da disciplina"/>
+
+    <Label text="Tipo de atividade"/>
+    <ComboBox fx:id="cbTipo"
+              promptText="Selecione o tipo"
+              prefWidth="340.0"/>
+
+    <Label text="Data de entrega"/>
+    <DatePicker fx:id="dpEntrega"
+                promptText="Selecione a data"
+                prefWidth="340.0"/>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Button text="Cancelar"
+                onAction="#cancelar"
+                style="-fx-background-color: white;"/>
+
+        <Button text="Salvar"
+                onAction="#salvarAtividade"
+                style="-fx-background-color: #9364E8; -fx-text-fill: white;"/>
+    </HBox>
+
+</VBox>

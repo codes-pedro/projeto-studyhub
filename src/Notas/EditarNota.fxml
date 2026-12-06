@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="215.0" prefWidth="320.0" style="-fx-background-color: #ffffff; -fx-border-color: #9364E8; -fx-border-width: 1.5;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.studyhub.controller.EditarNotaController">
+    <children>
+        <Button layoutX="282.0" layoutY="10.0" onAction="#fecharJanela" style="-fx-background-color: transparent; -fx-text-fill: #B0B0B0; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand;" text="X" />
+
+        <Label layoutX="24.0" layoutY="24.0" style="-fx-text-fill: rgb(117 89 157 / 0.1); -fx-font-size: 12px;" text="Nome da avaliação" />
+        <TextField fx:id="txtNomeAvaliacao" layoutX="24.0" layoutY="44.0" prefHeight="28.0" prefWidth="272.0" promptText="Ex: Prova 1" style="-fx-background-color: #9E9E9E; -fx-prompt-text-fill: #707070; -fx-text-fill: #211F24; -fx-background-radius: 5;" />
+
+        <Label layoutX="24.0" layoutY="84.0" style="-fx-text-fill: rgb(117 89 157 / 0.1); -fx-font-size: 12px;" text="Nota" />
+        <TextField fx:id="txtValorNota" layoutX="24.0" layoutY="104.0" prefHeight="28.0" prefWidth="272.0" promptText="Ex: 7.8" style="-fx-background-color: #9E9E9E; -fx-prompt-text-fill: #707070; -fx-text-fill: #211F24; -fx-background-radius: 5;" />
+
+        <Button layoutX="42.0" layoutY="158.0" onAction="#excluirNota" prefHeight="28.0" prefWidth="105.0" style="-fx-background-color: rgb(255 255 255 / 0.35); -fx-text-fill: #1c1c1e; -fx-font-size: 12px; -fx-background-radius: 6; -fx-cursor: hand;" text="Excluir" />
+        <Button layoutX="172.0" layoutY="158.0" onAction="#salvarEdicaoNota" prefHeight="28.0" prefWidth="105.0" style="-fx-background-color: #9364E8; -fx-text-fill: white; -fx-font-size: 12px; -fx-background-radius: 6; -fx-cursor: hand;" text="Salvar" />
+    </children>
+</AnchorPane>

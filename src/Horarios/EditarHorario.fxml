@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="295.0" prefWidth="320.0" style="-fx-background-color: #ffffff; -fx-border-color: #9364E8; -fx-border-width: 1.5;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controleView.EditarHorarioControle">
+    <children>
+        <Label layoutX="24.0" layoutY="16.0" style="-fx-text-fill: #1c1c1e; -fx-font-size: 14px; -fx-font-weight: bold;" text="Editar Horário" />
+        <Button layoutX="282.0" layoutY="12.0" onAction="#fecharJanela" style="-fx-background-color: transparent; -fx-text-fill: #666666; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand;" text="X" />
+
+        <Label layoutX="24.0" layoutY="46.0" style="-fx-text-fill: #444444; -fx-font-size: 11px;" text="Selecionar horário cadastrado:" />
+        <ComboBox fx:id="cbSelecionarAula" layoutX="24.0" layoutY="64.0" onAction="#carregarDadosAula" prefHeight="26.0" prefWidth="272.0" promptText="Escolha um horário..." style="-fx-background-color: #e3e3e3; -fx-background-radius: 5;" />
+
+        <Label layoutX="24.0" layoutY="98.0" style="-fx-text-fill: #444444; -fx-font-size: 11px;" text="Título " />
+        <TextField fx:id="txtEditarTitulo" layoutX="24.0" layoutY="116.0" prefHeight="26.0" prefWidth="272.0" style="-fx-background-color: #e3e3e3; -fx-text-fill: #1c1c1e; -fx-background-radius: 5;" />
+
+        <Label layoutX="24.0" layoutY="150.0" style="-fx-text-fill: #444444; -fx-font-size: 11px;" text="Dia da semana" />
+        <ComboBox fx:id="cbEditarDia" layoutX="24.0" layoutY="168.0" prefHeight="26.0" prefWidth="130.0" style="-fx-background-color: #e3e3e3; -fx-background-radius: 5;" />
+
+        <Label layoutX="166.0" layoutY="150.0" style="-fx-text-fill: #444444; -fx-font-size: 11px;" text="Horário" />
+        <TextField fx:id="txtEditarHora" layoutX="166.0" layoutY="168.0" prefHeight="26.0" prefWidth="130.0" style="-fx-background-color: #e3e3e3; -fx-text-fill: #1c1c1e; -fx-background-radius: 5;" />
+
+        <Label layoutX="24.0" layoutY="202.0" style="-fx-text-fill: #444444; -fx-font-size: 11px;" text="Informação / Observação" />
+        <TextField fx:id="txtEditarObs" layoutX="24.0" layoutY="220.0" prefHeight="26.0" prefWidth="272.0" style="-fx-background-color: #e3e3e3; -fx-text-fill: #1c1c1e; -fx-background-radius: 5;" />
+
+        <Button layoutX="42.0" layoutY="256.0" onAction="#excluirHorario" prefHeight="26.0" prefWidth="105.0" style="-fx-background-color: #888888; -fx-text-fill: white; -fx-font-size: 11px; -fx-background-radius: 6; -fx-cursor: hand;" text="Excluir" />
+        <Button layoutX="172.0" layoutY="256.0" onAction="#salvarEdicao" prefHeight="26.0" prefWidth="105.0" style="-fx-background-color: #9364E8; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" text="Salvar" />
+    </children>
+</AnchorPane>
