@@ -61,9 +61,6 @@ public class NotaControle {
 
         atualizarTabelaEMedia();
     }
-    // ==========================================
-    // NAVEGAÇÃO ENTRE TELAS
-    // ==========================================
 
     @FXML
     private void abrirInicio(ActionEvent event) {
@@ -87,10 +84,6 @@ public class NotaControle {
     private void abrirAtividades(ActionEvent event) {
         Navegacao.trocarTela("/view/Atividades.fxml", (Node) event.getSource());
     }
-
-    // ==========================================
-    // JANELAS MODAIS
-    // ==========================================
 
     @FXML
     private void abrirSelecionarDisciplina() {
@@ -164,15 +157,10 @@ public class NotaControle {
         return stageModal;
     }
 
-    // ==========================================
-    // ATUALIZAÇÃO DA TABELA E MÉDIA PONDERADA
-    // ==========================================
-
     private void atualizarTabelaEMedia() {
 
         if (gridNotas == null) return;
 
-        // Mantém apenas o cabeçalho (linha 0)
         gridNotas.getChildren().removeIf(node -> {
             Integer row = GridPane.getRowIndex(node);
             return row != null && row > 0;
@@ -220,4 +208,10 @@ public class NotaControle {
         double media = (somaPesos > 0) ? (somaNotasPonderadas / somaPesos) : 0.0;
         lblPorcentagem.setText(String.format("%.1f", media).replace(".", ","));
     }
+    public static void adicionarDisciplina(String nomeDisciplina) {
+        if (nomeDisciplina != null && !nomeDisciplina.isBlank() && !disciplinas.contains(nomeDisciplina)) {
+            disciplinas.add(nomeDisciplina);
+        }
+    }
+
 }

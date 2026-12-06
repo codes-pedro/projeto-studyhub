@@ -5,7 +5,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane prefHeight="250.0" prefWidth="320.0" style="-fx-background-color: #ffffff; -fx-border-color: #9364E8; -fx-border-width: 1.5;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controleView.AdicionarDisciplinaControle">
+<AnchorPane prefHeight="250.0" prefWidth="320.0" style="-fx-background-color: #ffffff; -fx-border-color: #9364E8; -fx-border-width: 1.5;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controleView.DisciplinaControle.AdicionarDisciplinaControle">
    <children>
       <Button layoutX="282.0" layoutY="10.0" onAction="#fecharJanela" style="-fx-background-color: transparent; -fx-text-fill: #B0B0B0; -fx-font-size: 13px; -fx-font-weight: bold;" text="X" />
 

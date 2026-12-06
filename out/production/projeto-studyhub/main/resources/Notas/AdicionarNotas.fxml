@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="250.0" prefWidth="320.0" style="-fx-background-color: #ffffff; -fx-border-color: #9364E8; -fx-border-width: 1.5;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controleView.ControleNotas.AdicionarNotaControle">
+    <children>
+        <Button layoutX="282.0" layoutY="10.0" onAction="#fecharJanela" style="-fx-background-color: transparent; -fx-text-fill: #B0B0B0; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand;" text="X" />
+
+        <Label layoutX="24.0" layoutY="22.0" style="-fx-text-fill: rgb(117 89 157 / 0.1); -fx-font-size: 12px;" text="Nome da avaliação" />
+        <TextField fx:id="txtNovaAvaliacao" layoutX="24.0" layoutY="42.0" prefHeight="28.0" prefWidth="272.0" promptText="Ex: Seminário" style="-fx-background-color: #9E9E9E; -fx-prompt-text-fill: #707070; -fx-text-fill: #211F24; -fx-background-radius: 5;" />
+
+        <Label layoutX="24.0" layoutY="82.0" style="-fx-text-fill: rgb(117 89 157 / 0.1); -fx-font-size: 12px;" text="Nota" />
+        <TextField fx:id="txtNovaNota" layoutX="24.0" layoutY="102.0" prefHeight="28.0" prefWidth="125.0" promptText="Ex: 8.5" style="-fx-background-color: #9E9E9E; -fx-prompt-text-fill: #707070; -fx-text-fill: #211F24; -fx-background-radius: 5;" />
+
+        <Label layoutX="171.0" layoutY="82.0" style="-fx-text-fill: rgb(117 89 157 / 0.1); -fx-font-size: 12px;" text="Peso" />
+        <TextField fx:id="txtNovoPeso" layoutX="171.0" layoutY="102.0" prefHeight="28.0" prefWidth="125.0" promptText="Ex: 1.0" style="-fx-background-color: #9E9E9E; -fx-prompt-text-fill: #707070; -fx-text-fill: #211F24; -fx-background-radius: 5;" />
+
+        <Button layoutX="100.0" layoutY="192.0" onAction="#salvarNovaNota" prefHeight="28.0" prefWidth="120.0" style="-fx-background-color: #9364E8; -fx-text-fill: white; -fx-font-size: 12px; -fx-background-radius: 6; -fx-cursor: hand;" text="Salvar" />
+    </children>
+</AnchorPane>

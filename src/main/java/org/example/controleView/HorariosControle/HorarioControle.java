@@ -91,10 +91,6 @@ public class HorarioControle {
         atualizarProximaAula();
     }
 
-    // ==========================================
-    // NAVEGAÇÃO ENTRE TELAS
-    // ==========================================
-
     @FXML
     private void abrirInicio(ActionEvent event) {
         Navegacao.trocarTela("/view/Inicio.fxml", (Node) event.getSource());
@@ -119,10 +115,6 @@ public class HorarioControle {
     private void abrirAtividades(ActionEvent event) {
         Navegacao.trocarTela("/view/Atividades.fxml", (Node) event.getSource());
     }
-
-    // ==========================================
-    // SELEÇÃO DOS DIAS DA SEMANA
-    // ==========================================
 
     @FXML private void selecionarSeg() { selecionarDia("Segunda-feira"); }
     @FXML private void selecionarTer() { selecionarDia("Terça-feira"); }
@@ -150,10 +142,6 @@ public class HorarioControle {
 
         atualizarAulas();
     }
-
-    // ==========================================
-    // ABRIR JANELAS MODAIS
-    // ==========================================
 
     @FXML
     private void adicionarHorario(ActionEvent event) {
@@ -212,10 +200,6 @@ public class HorarioControle {
         stageModal.setScene(new Scene(root));
         return stageModal;
     }
-
-    // ==========================================
-    // ATUALIZAÇÃO DAS LABELS NA TELA
-    // ==========================================
 
     private void atualizarAulas() {
         List<String[]> aulasDoDia = horarios.stream()
