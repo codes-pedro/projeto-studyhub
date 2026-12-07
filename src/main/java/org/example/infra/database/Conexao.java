@@ -15,7 +15,7 @@ public class Conexao {
     private static final Properties props = new Properties();
 
     static {
-        try (InputStream input = Conexao.class.getClassLoader().getResourceAsStream("db.properties")) {
+        try (InputStream input = Conexao.class.getClassLoader().getResourceAsStream("db/db.properties")) {
             if (input == null) {
                 throw new NaoEncontradoException("Arquivo db.properties não encontrado!");
             }
