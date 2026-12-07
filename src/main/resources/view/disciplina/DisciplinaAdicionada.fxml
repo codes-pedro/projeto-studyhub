@@ -6,7 +6,7 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="93.0" prefWidth="404.0" style="-fx-background-color: #ffffff; -fx-border-color: #9364E8; -fx-border-width: 1.5;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controleView.DisciplinaControle.DisciplinaAdicionadaControle">
+<AnchorPane prefHeight="93.0" prefWidth="404.0" style="-fx-background-color: #ffffff; -fx-border-color: #9364E8; -fx-border-width: 1.5;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.view.disciplina.DisciplinaAdicionadaControle">
    <children>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#b8bfc6" height="89.0" layoutX="3.0" stroke="TRANSPARENT" strokeType="INSIDE" width="400.0" />
       <Label fx:id="lblNomeDisciplina" layoutX="14.0" layoutY="14.0" text="Disciplina">

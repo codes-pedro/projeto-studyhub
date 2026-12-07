@@ -13,7 +13,7 @@
             style="-fx-background-color: #e3e3e3;"
             xmlns="http://javafx.com/javafx/26"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="org.example.controleView.AtividadeControle.AtividadesControle">
+            fx:controller="org.example.view.atividade.AtividadesControle">
 
     <children>
 

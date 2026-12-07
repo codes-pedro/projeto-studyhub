@@ -3,7 +3,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane prefHeight="215.0" prefWidth="320.0" style="-fx-background-color: #ffffff; -fx-border-color: #9364E8; -fx-border-width: 1.5;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controleView.ControleNotas.EditarNotaControle">
+<AnchorPane prefHeight="215.0" prefWidth="320.0" style="-fx-background-color: #ffffff; -fx-border-color: #9364E8; -fx-border-width: 1.5;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.view.nota.EditarNotaControle">
     <children>
         <Button layoutX="282.0" layoutY="10.0" onAction="#fecharJanela" style="-fx-background-color: transparent; -fx-text-fill: #B0B0B0; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand;" text="X" />
 

@@ -1,4 +1,4 @@
-package org.example.controleView.ControleNotas;
+package org.example.view.nota;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;

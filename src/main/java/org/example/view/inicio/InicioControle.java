@@ -1,4 +1,5 @@
-package org.example.controleView;
+package org.example.view.inicio;
+import org.example.view.comum.Navegacao;
 
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -12,32 +13,25 @@ public class InicioControle {
 
     @FXML
     private void abrirDisciplinas(ActionEvent event) {
-        Navegacao.trocarTela("/view/Disciplinas.fxml",
+        Navegacao.trocarTela("/view/disciplina/Disciplinas.fxml",
                 (Node) event.getSource());
     }
 
     @FXML
     private void abrirHorarios(ActionEvent event) {
-        Navegacao.trocarTela("/view/Horarios.fxml",
+        Navegacao.trocarTela("/view/horario/Horarios.fxml",
                 (Node) event.getSource());
     }
 
     @FXML
     private void abrirNotas(ActionEvent event) {
-        Navegacao.trocarTela("/view/Notas.fxml",
+        Navegacao.trocarTela("/view/nota/Notas.fxml",
                 (Node) event.getSource());
     }
 
     @FXML
     private void abrirAtividades(ActionEvent event) {
-        Navegacao.trocarTela("/view/Atividades.fxml",
+        Navegacao.trocarTela("/view/atividade/Atividades.fxml",
                 (Node) event.getSource());
     }
-
-    @FXML
-    private void abrirPerfil(ActionEvent event) {
-        Navegacao.trocarTela("/view/MeuPerfil.fxml",
-                (Node) event.getSource());
-    }
-
 }

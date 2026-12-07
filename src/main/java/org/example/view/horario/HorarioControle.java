@@ -1,4 +1,4 @@
-package org.example.controleView.HorariosControle;
+package org.example.view.horario;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -12,7 +12,7 @@ import javafx.scene.control.Label;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import org.example.controleView.Navegacao;
+import org.example.view.comum.Navegacao;
 
 import java.io.IOException;
 import java.time.DayOfWeek;
@@ -45,7 +45,6 @@ public class HorarioControle {
     @FXML private Label lblProximoHorario;
     @FXML private Label lblProximoLocal;
 
-    // Cada String[] guarda: [0]=Título, [1]=Dia, [2]=Horário, [3]=Observação
     private static final List<String[]> horarios = new ArrayList<>();
     private String diaSelecionado = "Segunda-feira";
 
@@ -93,27 +92,26 @@ public class HorarioControle {
 
     @FXML
     private void abrirInicio(ActionEvent event) {
-        Navegacao.trocarTela("/view/Inicio.fxml", (Node) event.getSource());
+        Navegacao.trocarTela("/view/inicio/Inicio.fxml", (Node) event.getSource());
     }
 
     @FXML
     private void abrirDisciplinas(ActionEvent event) {
-        Navegacao.trocarTela("/view/Disciplinas.fxml", (Node) event.getSource());
+        Navegacao.trocarTela("/view/disciplina/Disciplinas.fxml", (Node) event.getSource());
     }
 
     @FXML
     private void abrirHorarios(ActionEvent event) {
-        // Já estamos na tela de horários.
     }
 
     @FXML
     private void abrirNotas(ActionEvent event) {
-        Navegacao.trocarTela("/view/Notas.fxml", (Node) event.getSource());
+        Navegacao.trocarTela("/view/nota/Notas.fxml", (Node) event.getSource());
     }
 
     @FXML
     private void abrirAtividades(ActionEvent event) {
-        Navegacao.trocarTela("/view/Atividades.fxml", (Node) event.getSource());
+        Navegacao.trocarTela("/view/atividade/Atividades.fxml", (Node) event.getSource());
     }
 
     @FXML private void selecionarSeg() { selecionarDia("Segunda-feira"); }
@@ -146,7 +144,7 @@ public class HorarioControle {
     @FXML
     private void adicionarHorario(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Horarios/AdicionarHorario.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/horario/AdicionarHorario.fxml"));
             Parent root = loader.load();
 
             AdicionarHorarioControle controller = loader.getController();
@@ -175,7 +173,7 @@ public class HorarioControle {
         }
 
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Horarios/EditarHorario.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("view/horario/EditarHorario.fxml"));
             Parent root = loader.load();
 
             EditarHorarioControle controller = loader.getController();

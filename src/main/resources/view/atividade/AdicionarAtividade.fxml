@@ -14,7 +14,7 @@
       style="-fx-background-color: #e3e3e3;"
       xmlns="http://javafx.com/javafx/17"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="org.example.controleView.AtividadeControle.NovaAtividadeControle">
+      fx:controller="org.example.view.atividade.NovaAtividadeControle">
 
     <padding>
         <Insets top="20" right="20" bottom="20" left="20"/>

@@ -1,4 +1,4 @@
-package org.example.controleView.DisciplinaControle;
+package org.example.view.disciplina;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

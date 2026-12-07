@@ -1,4 +1,4 @@
-package org.example.controleView.ControleNotas;
+package org.example.view.nota;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

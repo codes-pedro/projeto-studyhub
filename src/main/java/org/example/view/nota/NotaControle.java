@@ -1,4 +1,5 @@
-package org.example.controleView.ControleNotas;
+package org.example.view.nota;
+import org.example.view.comum.Navegacao;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -16,10 +17,10 @@ import javafx.scene.layout.RowConstraints;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import org.example.controleView.ControleNotas.EditarNotaControle;
-import org.example.controleView.ControleNotas.AdicionarNotaControle;
-import org.example.controleView.ControleNotas.SelecionarDisciplinaControle;
-import org.example.controleView.Navegacao;
+import org.example.view.nota.EditarNotaControle;
+import org.example.view.nota.AdicionarNotaControle;
+import org.example.view.nota.SelecionarDisciplinaControle;
+import org.example.view.comum.Navegacao;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -36,7 +37,6 @@ public class NotaControle {
     @FXML
     private Button btnAdicionarNota;
 
-    // Cada String[] guarda: [0]=Disciplina, [1]=Avaliação, [2]=Nota, [3]=Peso
     private static final List<String> disciplinas = new ArrayList<>();
     private String disciplinaAtual = "";
     private static final List<String[]> notas = new ArrayList<>();
@@ -64,31 +64,32 @@ public class NotaControle {
 
     @FXML
     private void abrirInicio(ActionEvent event) {
-        Navegacao.trocarTela("/view/Inicio.fxml", (Node) event.getSource());
+        Navegacao.trocarTela("/view/inicio/Inicio.fxml", (Node) event.getSource());
     }
 
     @FXML
     private void abrirDisciplinas(ActionEvent event) {
-        Navegacao.trocarTela("/view/Disciplinas.fxml", (Node) event.getSource());
+        Navegacao.trocarTela("/view/disciplina/Disciplinas.fxml", (Node) event.getSource());
     }
 
     @FXML
     private void abrirHorarios(ActionEvent event) {
-        Navegacao.trocarTela("/view/Horarios.fxml", (Node) event.getSource());
+        Navegacao.trocarTela("/view/horario/Horarios.fxml", (Node) event.getSource());
     }
 
     @FXML
-    private void abrirNotas(ActionEvent event) { /* Já está nesta tela */ }
+    private void abrirNotas(ActionEvent event) {
+    }
 
     @FXML
     private void abrirAtividades(ActionEvent event) {
-        Navegacao.trocarTela("/view/Atividades.fxml", (Node) event.getSource());
+        Navegacao.trocarTela("/view/atividade/Atividades.fxml", (Node) event.getSource());
     }
 
     @FXML
     private void abrirSelecionarDisciplina() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Notas/AbaSelecionarDisciplina.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/nota/AbaSelecionarDisciplina.fxml"));
             Parent root = loader.load();
 
             SelecionarDisciplinaControle controller = loader.getController();
@@ -116,7 +117,7 @@ public class NotaControle {
             return;
         }
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Notas/AdicionarNotas.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/nota/AdicionarNotas.fxml"));
             Parent root = loader.load();
 
             AdicionarNotaControle controller = loader.getController();
@@ -133,7 +134,7 @@ public class NotaControle {
 
     private void abrirEditarNota(String[] notaSelecionada) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Notas/EditarNota.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/nota/EditarNota.fxml"));
             Parent root = loader.load();
 
             EditarNotaControle controller = loader.getController();

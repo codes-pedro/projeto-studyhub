@@ -1,4 +1,4 @@
-package org.example.controleView.ControleNotas;
+package org.example.view.nota;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -47,7 +47,6 @@ public class AdicionarNotaControle {
                 return;
             }
 
-            // Salva: [0]=Disciplina, [1]=Avaliação, [2]=Nota, [3]=Peso
             listaNotas.add(new String[]{disciplinaAtual, avaliacao, String.valueOf(nota), String.valueOf(peso)});
             fechar(event);
 

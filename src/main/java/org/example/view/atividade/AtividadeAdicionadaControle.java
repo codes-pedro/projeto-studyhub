@@ -1,4 +1,4 @@
-package org.example.controleView.AtividadeControle;
+package org.example.view.atividade;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;

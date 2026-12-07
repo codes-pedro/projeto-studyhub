@@ -1,4 +1,4 @@
-package org.example.controleView.AtividadeControle;
+package org.example.view.atividade;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -10,7 +10,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-import org.example.controleView.Navegacao;
+import org.example.view.comum.Navegacao;
 
 public class AtividadesControle {
 
@@ -23,7 +23,7 @@ public class AtividadesControle {
         try {
 
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/view/componentesView/AdicionarAtividade.fxml")
+                    getClass().getResource("/view/atividade/AdicionarAtividade.fxml")
             );
 
             Parent root = loader.load();
@@ -49,7 +49,7 @@ public class AtividadesControle {
         try {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource(
-                            "/view/componentesView/AtividadeAdicionada.fxml"
+                            "/view/atividade/AtividadeAdicionada.fxml"
                     )
             );
 
@@ -75,49 +75,36 @@ public class AtividadesControle {
         }
     }
 
-
-    // NAVEGAÇÃO ENTRE AS TELAS
-
     @FXML
     private void abrirInicio() {
-        navegar("/view/Inicio.fxml");
+        navegar("/view/inicio/Inicio.fxml");
     }
 
     @FXML
     private void abrirDisciplinas() {
-        navegar("/view/Disciplinas.fxml");
+        navegar("/view/disciplina/Disciplinas.fxml");
     }
 
     @FXML
     private void abrirHorarios() {
-        navegar("/view/Horarios.fxml");
+        navegar("/view/horario/Horarios.fxml");
     }
 
     @FXML
     private void abrirNotas() {
-        navegar("/view/Notas.fxml");
+        navegar("/view/nota/Notas.fxml");
     }
 
     @FXML
     private void abrirAtividades() {
-        navegar("/view/Atividades.fxml");
+        navegar("/view/atividade/Atividades.fxml");
     }
 
-    @FXML
-    private void abrirPerfil() {
-        navegar("/view/Perfil.fxml");
-    }
-
-
-    // MÉTODO AUXILIAR DE NAVEGAÇÃO
 
     private void navegar(String caminho) {
 
         Navegacao.trocarTela(caminho, listaAtividades);
     }
-
-
-    // MENSAGEM DE ERRO
 
     private void mostrarErro(String mensagem) {
 

@@ -1,4 +1,4 @@
-package org.example.controleView.HorariosControle;
+package org.example.view.horario;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -51,7 +51,6 @@ public class AdicionarHorarioControle {
             return;
         }
 
-        // Salva como vetor simples: [0]=Título, [1]=Dia, [2]=Horário, [3]=Observação
         listaHorarios.add(new String[]{titulo, dia, horario, obs});
         fechar(event);
     }

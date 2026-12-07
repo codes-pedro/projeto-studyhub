@@ -1,4 +1,4 @@
-package org.example.controleView;
+package org.example.view.comum;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;

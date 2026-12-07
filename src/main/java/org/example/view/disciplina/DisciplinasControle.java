@@ -1,4 +1,4 @@
-package org.example.controleView.DisciplinaControle;
+package org.example.view.disciplina;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -12,8 +12,8 @@ import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import org.example.controleView.ControleNotas.NotaControle;
-import org.example.controleView.Navegacao;
+import org.example.view.nota.NotaControle;
+import org.example.view.comum.Navegacao;
 import javafx.scene.layout.VBox;
 
 import java.io.IOException;
@@ -27,7 +27,6 @@ public class DisciplinasControle {
     @FXML private Label lblSemDisciplinas;
     @FXML private VBox listaDisciplinas;
 
-    // Cada String[] guarda: [0]=Disciplina, [1]=Professor
     private static final List<String[]> disciplinas = new ArrayList<>();
 
     @FXML
@@ -36,19 +35,11 @@ public class DisciplinasControle {
         atualizarLista("");
     }
 
-    // ==========================================
-    // NAVEGAÇÃO ENTRE TELAS
-    // ==========================================
-
-    @FXML private void abrirInicio(ActionEvent event) { Navegacao.trocarTela("/view/Inicio.fxml", (Node) event.getSource()); }
-    @FXML private void abrirDisciplinas(ActionEvent event) { Navegacao.trocarTela("/view/Disciplinas.fxml", (Node) event.getSource()); }
-    @FXML private void abrirHorarios(ActionEvent event) { Navegacao.trocarTela("/view/Horarios.fxml", (Node) event.getSource()); }
-    @FXML private void abrirNotas(ActionEvent event) { Navegacao.trocarTela("/view/Notas.fxml", (Node) event.getSource()); }
-    @FXML private void abrirAtividades(ActionEvent event) { Navegacao.trocarTela("/view/Atividades.fxml", (Node) event.getSource()); }
-
-    // ==========================================
-    // BUSCA E CADASTRO
-    // ==========================================
+    @FXML private void abrirInicio(ActionEvent event) { Navegacao.trocarTela("/view/inicio/Inicio.fxml", (Node) event.getSource()); }
+    @FXML private void abrirDisciplinas(ActionEvent event) { Navegacao.trocarTela("/view/disciplina/Disciplinas.fxml", (Node) event.getSource()); }
+    @FXML private void abrirHorarios(ActionEvent event) { Navegacao.trocarTela("/view/horario/Horarios.fxml", (Node) event.getSource()); }
+    @FXML private void abrirNotas(ActionEvent event) { Navegacao.trocarTela("/view/nota/Notas.fxml", (Node) event.getSource()); }
+    @FXML private void abrirAtividades(ActionEvent event) { Navegacao.trocarTela("/view/atividade/Atividades.fxml", (Node) event.getSource()); }
 
     @FXML
     private void pesquisarDisciplina() {
@@ -58,7 +49,7 @@ public class DisciplinasControle {
     @FXML
     private void abrirCadastro(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Disciplinas/AdicionarDisciplina.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/disciplina/AdicionarDisciplina.fxml"));
             Parent root = loader.load();
 
             AdicionarDisciplinaControle controller = loader.getController();
@@ -75,7 +66,7 @@ public class DisciplinasControle {
 
     public void abrirEdicao(String[] disciplinaSelecionada, Node origem) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Disciplinas/EditarDisciplina.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/disciplina/EditarDisciplina.fxml"));
             Parent root = loader.load();
 
             EditarDisciplinaControle controller = loader.getController();
@@ -99,16 +90,10 @@ public class DisciplinasControle {
         return stageModal;
     }
 
-    // ==========================================
-    // RENDERIZAÇÃO DOS CARDS DE DISCIPLINA
-    // ==========================================
-
-
     private void atualizarLista(String filtro) {
 
         if (listaDisciplinas == null) return;
 
-        // Limpa os cartões anteriores
         listaDisciplinas.getChildren().clear();
 
         List<String[]> filtradas = disciplinas.stream()
@@ -117,19 +102,17 @@ public class DisciplinasControle {
                         || d[1].toLowerCase().contains(filtro))
                 .toList();
 
-        // Mostra ou esconde a mensagem de lista vazia
         if (lblSemDisciplinas != null) {
             lblSemDisciplinas.setVisible(filtradas.isEmpty());
         }
 
         for (String[] item : filtradas) {
 
-            // Sincroniza com a tela de Notas
             NotaControle.adicionarDisciplina(item[0]);
 
             try {
                 FXMLLoader loader = new FXMLLoader(
-                        getClass().getResource("/Disciplinas/DisciplinaAdicionada.fxml")
+                        getClass().getResource("/view/disciplina/DisciplinaAdicionada.fxml")
                 );
 
                 Node card = loader.load();
@@ -137,7 +120,6 @@ public class DisciplinasControle {
                 DisciplinaAdicionadaControle cardController = loader.getController();
                 cardController.preencherCard(item, this);
 
-                // Adiciona o cartão dentro do VBox
                 listaDisciplinas.getChildren().add(card);
 
             } catch (IOException e) {

@@ -16,7 +16,7 @@
              -fx-border-radius: 12;"
       xmlns="http://javafx.com/javafx/17"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="org.example.controleView.AtividadeControle.AtividadeAdicionadaControle">
+      fx:controller="org.example.view.atividade.AtividadeAdicionadaControle">
 
     <padding>
         <Insets top="12" right="15" bottom="12" left="15"/>

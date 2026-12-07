@@ -11,7 +11,7 @@ public class StudyHubApp extends Application {
     public void start(Stage stage) throws Exception {
 
         FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/view/Inicio.fxml")
+                getClass().getResource("/view/inicio/Inicio.fxml")
         );
 
         Scene scene = new Scene(loader.load());

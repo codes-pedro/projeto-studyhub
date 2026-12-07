@@ -1,4 +1,4 @@
-package org.example.controleView.HorariosControle;
+package org.example.view.horario;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
