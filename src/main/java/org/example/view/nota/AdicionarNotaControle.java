@@ -13,7 +13,6 @@ public class AdicionarNotaControle {
 
     @FXML private TextField txtNovaAvaliacao;
     @FXML private TextField txtNovaNota;
-    @FXML private TextField txtNovoPeso;
 
     private List<String[]> listaNotas;
     private String disciplinaAtual;
@@ -27,27 +26,16 @@ public class AdicionarNotaControle {
     private void salvarNovaNota(ActionEvent event) {
         String avaliacao = txtNovaAvaliacao.getText().trim();
         String notaStr = txtNovaNota.getText().trim();
-        String pesoStr = txtNovoPeso.getText().trim();
 
         if (avaliacao.isEmpty() || notaStr.isEmpty()) {
             mostrarAviso("Preencha o nome da avaliação e a nota.");
             return;
         }
 
-        if (pesoStr.isEmpty()) {
-            pesoStr = "1.0";
-        }
-
         try {
             double nota = Double.parseDouble(notaStr.replace(",", "."));
-            double peso = Double.parseDouble(pesoStr.replace(",", "."));
 
-            if (nota < 0 || nota > 10 || peso <= 0) {
-                mostrarAviso("Informe uma nota entre 0 e 10 e um peso maior que 0.");
-                return;
-            }
-
-            listaNotas.add(new String[]{disciplinaAtual, avaliacao, String.valueOf(nota), String.valueOf(peso)});
+            listaNotas.add(new String[]{disciplinaAtual, avaliacao, String.valueOf(nota)});
             fechar(event);
 
         } catch (NumberFormatException e) {

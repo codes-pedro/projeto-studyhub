@@ -133,6 +133,17 @@ public class DisciplinasControle {
         }
     }
 
+    public void excluirDisciplina(Long idDisciplina) {
+        try {
+            disciplinaService.deletarDisciplina(idDisciplina);
+
+            atualizarLista(txtBuscar.getText().trim().toLowerCase());
+
+        } catch (Exception e) {
+            mostrarErro("Não foi possível excluir a disciplina.", e);
+        }
+    }
+
     private void mostrarErro(String mensagem, Exception e) {
 
         Alert alerta = new Alert(Alert.AlertType.ERROR);
