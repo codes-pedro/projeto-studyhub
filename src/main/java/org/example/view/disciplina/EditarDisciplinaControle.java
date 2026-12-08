@@ -6,25 +6,26 @@ import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-
-import java.util.List;
+import org.example.api.disciplina.dto.DisciplinaRequest;
+import org.example.api.disciplina.dto.DisciplinaResponse;
+import org.example.api.disciplina.service.DisciplinaService;
 
 public class EditarDisciplinaControle {
 
     @FXML private TextField txtRenomearPasta;
 
-    private List<String[]> listaDisciplinas;
-    private String[] disciplinaAtual;
+    private DisciplinaService disciplinaService;
+    private DisciplinaResponse disciplinaAtual;
 
     @FXML
     public void initialize() {
         txtRenomearPasta.setStyle("-fx-background-color: #9e9e9e; -fx-text-fill: #1c1c1e; -fx-background-radius: 5;");
     }
 
-    public void prepararDados(List<String[]> listaDisciplinas, String[] disciplinaAtual) {
-        this.listaDisciplinas = listaDisciplinas;
-        this.disciplinaAtual = disciplinaAtual;
-        txtRenomearPasta.setText(disciplinaAtual[0]);
+    public void prepararDados(DisciplinaService service, DisciplinaResponse disciplina) {
+        this.disciplinaService = service;
+        this.disciplinaAtual = disciplina;
+        txtRenomearPasta.setText(disciplina.nomeDisciplina());
     }
 
     @FXML
@@ -32,22 +33,24 @@ public class EditarDisciplinaControle {
         String novoNome = txtRenomearPasta.getText().trim();
 
         if (novoNome.isEmpty()) {
-            Alert alerta = new Alert(Alert.AlertType.WARNING);
-            alerta.setTitle("Campo obrigatório");
-            alerta.setHeaderText(null);
-            alerta.setContentText("O nome da disciplina não pode ficar vazio.");
-            alerta.showAndWait();
+            mostrarAlerta(Alert.AlertType.WARNING, "Campo obrigatório", "O nome da disciplina não pode ficar vazio.");
             return;
         }
 
-        disciplinaAtual[0] = novoNome;
-        fechar(event);
+        try {
+            DisciplinaRequest request = new DisciplinaRequest(novoNome, disciplinaAtual.nomeProfessor(), disciplinaAtual.nota());
+            disciplinaService.atualizarDisciplina(disciplinaAtual.idDisciplina(), request);
+            fechar(event);
+        } catch (Exception e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Não foi possível atualizar a disciplina", e.getMessage()
+            );
+        }
     }
 
     @FXML
     private void excluirPasta(ActionEvent event) {
-        if (listaDisciplinas != null && disciplinaAtual != null) {
-            listaDisciplinas.remove(disciplinaAtual);
+        if (disciplinaAtual == null || disciplinaService != null) {
+            return;
         }
         fechar(event);
     }
@@ -58,7 +61,21 @@ public class EditarDisciplinaControle {
     }
 
     private void fechar(ActionEvent event) {
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.close();
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();stage.close();
+    }
+    private void mostrarAlerta(
+            Alert.AlertType tipo,
+            String titulo,
+            String mensagem) {
+
+        Alert alerta = new Alert(tipo);
+
+        alerta.setTitle(titulo);
+        alerta.setHeaderText(null);
+        alerta.setContentText(
+                mensagem != null ? mensagem : "Erro desconhecido."
+        );
+
+        alerta.showAndWait();
     }
 }

@@ -1,4 +1,4 @@
-package org.example.infra.modulos.repositorio;
+package org.example.api.disciplina.repositorio;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Optional;
 import org.example.infra.database.Conexao;
 import org.example.infra.exceptions.BancoDeDadosException;
-import org.example.infra.modulos.dominio.Disciplina;
+import org.example.api.disciplina.dominio.Disciplina;
 
 // Classe responsavel por acessar o banco de dados das disciplinas
 public class DisciplinaRepositorio {

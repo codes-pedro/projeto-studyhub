@@ -1,12 +1,12 @@
-package org.example.infra.modulos.service;
+package org.example.api.disciplina.service;
 
 import java.util.ArrayList;
 import java.util.List;
 import org.example.infra.exceptions.NaoEncontradoException;
-import org.example.infra.modulos.dominio.Disciplina;
-import org.example.infra.modulos.dto.DisciplinaRequest;
-import org.example.infra.modulos.dto.DisciplinaResponse;
-import org.example.infra.modulos.repositorio.DisciplinaRepositorio;
+import org.example.api.disciplina.dominio.Disciplina;
+import org.example.api.disciplina.dto.DisciplinaRequest;
+import org.example.api.disciplina.dto.DisciplinaResponse;
+import org.example.api.disciplina.repositorio.DisciplinaRepositorio;
 
 // Classe responsavel pelas regras de negocio e validacoes das disciplinas
 public class DisciplinaService {

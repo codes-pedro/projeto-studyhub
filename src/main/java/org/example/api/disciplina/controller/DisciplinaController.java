@@ -1,10 +1,10 @@
 package org.example.infra.modulos.controller;
 
 import java.util.List;
-import org.example.infra.modulos.dto.DisciplinaRequest;
-import org.example.infra.modulos.dto.DisciplinaResponse;
-import org.example.infra.modulos.repositorio.DisciplinaRepositorio;
-import org.example.infra.modulos.service.DisciplinaService;
+import org.example.api.disciplina.dto.DisciplinaRequest;
+import org.example.api.disciplina.dto.DisciplinaResponse;
+import org.example.api.disciplina.repositorio.DisciplinaRepositorio;
+import org.example.api.disciplina.service.DisciplinaService;
 
 // Classe responsavel por receber as chamadas da interface e repassar para o service
 public class DisciplinaController {
@@ -21,8 +21,8 @@ public class DisciplinaController {
 	}
 
 	public DisciplinaResponse cadastrarDisciplina(String nomeDisciplina, String nomeProfessor, Double nota) {
-		DisciplinaRequest req = new DisciplinaRequest(nomeDisciplina, nomeProfessor, nota);
-		return service.cadastrarDisciplina(req);
+		DisciplinaRequest request = new DisciplinaRequest(nomeDisciplina, nomeProfessor, nota);
+		return service.cadastrarDisciplina(request);
 	}
 
 	public List<DisciplinaResponse> listarTodas() {
@@ -39,8 +39,8 @@ public class DisciplinaController {
 
 	public DisciplinaResponse atualizarDisciplina(Long idDisciplina, String nomeDisciplina, String nomeProfessor,
 			Double nota) {
-		DisciplinaRequest req = new DisciplinaRequest(nomeDisciplina, nomeProfessor, nota);
-		return service.atualizarDisciplina(idDisciplina, req);
+		DisciplinaRequest request = new DisciplinaRequest(nomeDisciplina, nomeProfessor, nota);
+		return service.atualizarDisciplina(idDisciplina, request);
 	}
 
 	public DisciplinaResponse atualizarNota(Long idDisciplina, Double novaNota) {

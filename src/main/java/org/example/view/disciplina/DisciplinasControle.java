@@ -6,18 +6,21 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import org.example.view.nota.NotaControle;
 import org.example.view.comum.Navegacao;
 import javafx.scene.layout.VBox;
 
+import org.example.api.disciplina.dto.DisciplinaResponse;
+import org.example.api.disciplina.repositorio.DisciplinaRepositorio;
+import org.example.api.disciplina.service.DisciplinaService;
+
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 
 public class DisciplinasControle {
@@ -27,7 +30,8 @@ public class DisciplinasControle {
     @FXML private Label lblSemDisciplinas;
     @FXML private VBox listaDisciplinas;
 
-    private static final List<String[]> disciplinas = new ArrayList<>();
+    private final DisciplinaService disciplinaService =
+            new DisciplinaService(new DisciplinaRepositorio());
 
     @FXML
     public void initialize() {
@@ -53,7 +57,7 @@ public class DisciplinasControle {
             Parent root = loader.load();
 
             AdicionarDisciplinaControle controller = loader.getController();
-            controller.prepararDados(disciplinas);
+            controller.prepararDados(disciplinaService);
 
             Stage modal = criarJanelaModal(root, (Node) event.getSource());
             modal.showAndWait();
@@ -64,13 +68,13 @@ public class DisciplinasControle {
         }
     }
 
-    public void abrirEdicao(String[] disciplinaSelecionada, Node origem) {
+    public void abrirEdicao(DisciplinaResponse disciplinaSelecionada, Node origem) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/disciplina/EditarDisciplina.fxml"));
             Parent root = loader.load();
 
             EditarDisciplinaControle controller = loader.getController();
-            controller.prepararDados(disciplinas, disciplinaSelecionada);
+            controller.prepararDados(disciplinaService, disciplinaSelecionada);
 
             Stage modal = criarJanelaModal(root, origem);
             modal.showAndWait();
@@ -92,39 +96,56 @@ public class DisciplinasControle {
 
     private void atualizarLista(String filtro) {
 
-        if (listaDisciplinas == null) return;
-
         listaDisciplinas.getChildren().clear();
 
-        List<String[]> filtradas = disciplinas.stream()
-                .filter(d -> filtro.isEmpty()
-                        || d[0].toLowerCase().contains(filtro)
-                        || d[1].toLowerCase().contains(filtro))
-                .toList();
+        try {
+            List<DisciplinaResponse> disciplinas;
 
-        if (lblSemDisciplinas != null) {
-            lblSemDisciplinas.setVisible(filtradas.isEmpty());
-        }
+            if (filtro == null || filtro.isBlank()) {
+                disciplinas= disciplinaService.listarTodas();
+            } else {
+                disciplinas = disciplinaService.buscarPorNome(filtro);
+            }
 
-        for (String[] item : filtradas) {
+            lblSemDisciplinas.setVisible(disciplinas.isEmpty());
+            lblSemDisciplinas.setManaged(disciplinas.isEmpty());
 
-            NotaControle.adicionarDisciplina(item[0]);
-
-            try {
-                FXMLLoader loader = new FXMLLoader(
-                        getClass().getResource("/view/disciplina/DisciplinaAdicionada.fxml")
-                );
+            for (DisciplinaResponse item : disciplinas) {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/disciplina/DisciplinaAdicionada.fxml"));
 
                 Node card = loader.load();
 
                 DisciplinaAdicionadaControle cardController = loader.getController();
+
                 cardController.preencherCard(item, this);
 
                 listaDisciplinas.getChildren().add(card);
-
-            } catch (IOException e) {
-                e.printStackTrace();
             }
+        } catch (Exception e) {
+
+            lblSemDisciplinas.setVisible(true);
+            lblSemDisciplinas.setManaged(true);
+
+            mostrarErro(
+                    "Não foi possível carregar as disciplinas. Verifique a conexão com o banco de dados.",
+                    e
+            );
         }
     }
+
+    private void mostrarErro(String mensagem, Exception e) {
+
+        Alert alerta = new Alert(Alert.AlertType.ERROR);
+
+        alerta.setTitle("Erro");
+        alerta.setHeaderText(mensagem);
+        alerta.setContentText(
+                e.getMessage() != null
+                        ? e.getMessage()
+                        : "Erro desconhecido."
+        );
+
+        alerta.showAndWait();
+    }
 }
+

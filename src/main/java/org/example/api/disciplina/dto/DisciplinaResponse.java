@@ -1,5 +1,6 @@
-package org.example.infra.modulos.dto;
-import org.example.infra.modulos.dominio.Disciplina;
+package org.example.api.disciplina.dto;
+import org.example.api.disciplina.dominio.Disciplina;
+
 public record DisciplinaResponse(
 		Long idDisciplina,
 		String nomeDisciplina,

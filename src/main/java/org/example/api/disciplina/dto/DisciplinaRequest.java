@@ -1,4 +1,4 @@
-package org.example.infra.modulos.dto;
+package org.example.api.disciplina.dto;
 
 public record DisciplinaRequest(
 		String nomeDisciplina,

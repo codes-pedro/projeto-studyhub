@@ -1,4 +1,4 @@
-package org.example.infra.modulos.dominio;
+package org.example.api.disciplina.dominio;
 
 // Classe responsavel por criar/instanciar a entidade de disciplina
 public class Disciplina {
