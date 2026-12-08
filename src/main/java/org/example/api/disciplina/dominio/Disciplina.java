@@ -11,6 +11,10 @@ public class Disciplina {
 	public Disciplina() {
 	}
 
+	public Disciplina(Long idDisciplina, String nomeDisciplina, String nomeProfessor) {
+		this(idDisciplina, nomeDisciplina, nomeProfessor, null);
+	}
+
 	public Disciplina(Long idDisciplina, String nomeDisciplina, String nomeProfessor, Double nota) {
 		this.idDisciplina = idDisciplina;
 		this.nomeDisciplina = nomeDisciplina;
