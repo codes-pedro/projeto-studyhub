@@ -80,24 +80,17 @@ public class DisciplinaService {
 		return DisciplinaResponse.fromEntity(existente);
 	}
 
-	public DisciplinaResponse calcularESalvarMediaPonderada(Long idDisciplina, List<Double> notas, List<Double> pesos) {
+	public DisciplinaResponse calcularESalvarMediaAritmetica(Long idDisciplina, List<Double> notas) {
 		Disciplina existente = buscarEntidadePorId(idDisciplina);
-		if (notas == null || notas.isEmpty() || pesos == null || notas.size() != pesos.size()) {
-			throw new IllegalArgumentException("Informe notas e pesos validos para calcular a media.");
+		if (notas == null || notas.isEmpty()) {
+			throw new IllegalArgumentException("Informe pelo menos uma nota para calcular a media.");
 		}
-		double somaPonderada = 0.0;
-		double somaPesos = 0.0;
-		for (int i = 0; i < notas.size(); i++) {
-			Double n = notas.get(i);
-			Double p = pesos.get(i);
+		double soma = 0.0;
+		for (Double n : notas) {
 			validarNota(n);
-			if (p == null || p <= 0.0) {
-				throw new IllegalArgumentException("O peso deve ser maior que 0.");
-			}
-			somaPonderada += n * p;
-			somaPesos += p;
+			soma += n;
 		}
-		double media = somaPonderada / somaPesos;
+		double media = soma / notas.size();
 		existente.atualizarNota(media);
 		repositorio.definirNota(idDisciplina, media);
 		return DisciplinaResponse.fromEntity(existente);
