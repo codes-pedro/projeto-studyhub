@@ -1,4 +1,4 @@
-package org.example.infra.modulos.controller;
+package org.example.api.disciplina.controller;
 
 import java.util.List;
 import org.example.api.disciplina.dto.DisciplinaRequest;
@@ -8,7 +8,6 @@ import org.example.api.disciplina.service.DisciplinaService;
 
 // Classe responsavel por receber as chamadas da interface e repassar para o service
 public class DisciplinaController {
-
 	private final DisciplinaService service;
 
 	public DisciplinaController() {
@@ -37,14 +36,17 @@ public class DisciplinaController {
 		return service.buscarPorId(idDisciplina);
 	}
 
-	public DisciplinaResponse atualizarDisciplina(Long idDisciplina, String nomeDisciplina, String nomeProfessor,
-			Double nota) {
+	public DisciplinaResponse atualizarDisciplina(Long idDisciplina, String nomeDisciplina, String nomeProfessor, Double nota) {
 		DisciplinaRequest request = new DisciplinaRequest(nomeDisciplina, nomeProfessor, nota);
 		return service.atualizarDisciplina(idDisciplina, request);
 	}
 
 	public DisciplinaResponse atualizarNota(Long idDisciplina, Double novaNota) {
 		return service.atualizarNota(idDisciplina, novaNota);
+	}
+
+	public DisciplinaResponse calcularESalvarMediaPonderada(Long idDisciplina, List<Double> notas, List<Double> pesos) {
+		return service.calcularESalvarMediaPonderada(idDisciplina, notas, pesos);
 	}
 
 	public void deletarDisciplina(Long idDisciplina) {
