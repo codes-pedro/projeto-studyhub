@@ -165,11 +165,10 @@ public class NotaControle {
 				.filter(n -> n[0].equals(nomeAtual))
 				.toList();
 		List<Double> valoresNotas = new ArrayList<>();
-		List<Double> valoresPesos = new ArrayList<>();
 		int linha = 1;
 		for (String[] item : notasDaDisciplina) {
 			gridNotas.getRowConstraints().add(new RowConstraints(32.0));
-			Label lblLinha = new Label(item[1] + " — Nota: " + item[2] + " (Peso: " + item[3] + ")");
+			Label lblLinha = new Label(item[1] + " — Nota: " + item[2]);
 			lblLinha.setMaxWidth(Double.MAX_VALUE);
 			lblLinha.setAlignment(Pos.CENTER);
 			lblLinha.setStyle("-fx-text-fill: #1c1c1e; -fx-font-size: 11px; -fx-cursor: hand;");
@@ -177,7 +176,6 @@ public class NotaControle {
 			gridNotas.add(lblLinha, 1, linha);
 			linha++;
 			valoresNotas.add(Double.parseDouble(item[2].replace(",", ".")));
-			valoresPesos.add(Double.parseDouble(item[3].replace(",", ".")));
 		}
 		double alturaTabela = 23.0 + (Math.max(1, notasDaDisciplina.size()) * 32.0);
 		gridNotas.setPrefHeight(alturaTabela);
@@ -185,8 +183,8 @@ public class NotaControle {
 			btnAdicionarNota.setLayoutY(Math.min(100.0 + alturaTabela + 12.0, 340.0));
 		}
 		if (!valoresNotas.isEmpty()) {
-			DisciplinaResponse atualizada = disciplinaController.calcularESalvarMediaPonderada(
-					disciplinaSelecionada.idDisciplina(), valoresNotas, valoresPesos);
+			DisciplinaResponse atualizada = disciplinaController.calcularESalvarMediaAritmetica(
+					disciplinaSelecionada.idDisciplina(), valoresNotas);
 			disciplinaSelecionada = atualizada;
 			lblPorcentagem.setText(String.format("%.1f", atualizada.nota()).replace(".", ","));
 		} else {
