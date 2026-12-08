@@ -45,8 +45,8 @@ public class DisciplinaController {
 		return service.atualizarNota(idDisciplina, novaNota);
 	}
 
-	public DisciplinaResponse calcularESalvarMediaPonderada(Long idDisciplina, List<Double> notas, List<Double> pesos) {
-		return service.calcularESalvarMediaPonderada(idDisciplina, notas, pesos);
+	public DisciplinaResponse calcularESalvarMediaAritmetica(Long idDisciplina, List<Double> notas) {
+		return service.calcularESalvarMediaAritmetica(idDisciplina, notas);
 	}
 
 	public void deletarDisciplina(Long idDisciplina) {
