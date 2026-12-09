@@ -56,6 +56,8 @@ public class AtividadesControle {
             Node card = loader.load();
 
             AtividadeAdicionadaControle controle = loader.getController();
+            controle.setTelaPrincipal(this);
+            controle.setCard(card);
 
             controle.preencherAtividade(
                     dados[0],
@@ -115,6 +117,10 @@ public class AtividadesControle {
         alerta.setContentText(mensagem);
 
         alerta.showAndWait();
+    }
+
+    public void removerCard(Node card) {
+        listaAtividades.getChildren().remove(card);
     }
 
 }

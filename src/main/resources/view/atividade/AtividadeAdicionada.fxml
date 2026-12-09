@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Button?>
 
 <VBox prefWidth="420.0"
       minWidth="420.0"
@@ -22,17 +23,27 @@
         <Insets top="12" right="15" bottom="12" left="15"/>
     </padding>
 
-    <Label fx:id="tituloLabel"
-           text="Título"
-           wrapText="true"
-           style="-fx-font-size: 16px;
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label fx:id="tituloLabel"
+               text="Título"
+               wrapText="true"
+               style="-fx-font-size: 16px;
                   -fx-font-weight: bold;
-                  -fx-text-fill: #333333;"/>
+                  -fx-text-fill: #333333;"
+               HBox.hgrow="ALWAYS"/>
 
-    <Label fx:id="descricaoLabel"
-           text="Descrição da atividade"
-           wrapText="true"
-           style="-fx-text-fill: #555555;"/>
+        <Button text="Excluir"
+                onAction="#excluirAtividade"
+                style="-fx-background-color: #FCE8E8;
+                   -fx-text-fill: #C0392B;
+                   -fx-background-radius: 6;
+                   -fx-cursor: hand;"/>
+
+        <Label fx:id="descricaoLabel"
+               text="Descrição da atividade"
+               wrapText="true"
+               style="-fx-text-fill: #555555;"/>
+    </HBox>
 
     <HBox spacing="12.0" alignment="CENTER_LEFT">
         <Label fx:id="disciplinaLabel"
