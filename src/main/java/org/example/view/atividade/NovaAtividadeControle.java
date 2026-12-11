@@ -85,4 +85,17 @@ public class NovaAtividadeControle {
         Stage janela = (Stage) txtTitulo.getScene().getWindow();
         janela.close();
     }
+
+    public void preencherCampos(String[] dados) {
+        txtTitulo.setText(dados[0]);
+        txtDisciplina.setText(dados[1]);
+        cbTipo.setValue(dados[2]);
+
+        dpEntrega.setValue(
+                java.time.LocalDate.parse(
+                        dados[3],
+                        DateTimeFormatter.ofPattern("dd/MM/yyyy")
+                )
+        );
+    }
 }

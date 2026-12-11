@@ -59,6 +59,8 @@ public class AtividadesControle {
             controle.setTelaPrincipal(this);
             controle.setCard(card);
 
+            controle.setAoEditar(() -> abrirEdicao(dados, controle));
+
             controle.preencherAtividade(
                     dados[0],
                     "Atividade acadêmica",
@@ -74,6 +76,47 @@ public class AtividadesControle {
         } catch (Exception e) {
             e.printStackTrace();
             mostrarErro("Não foi possível adicionar o card.");
+        }
+    }
+
+    private void abrirEdicao(
+            String[] dados,
+            AtividadeAdicionadaControle cardControle) {
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/view/atividade/AdicionarAtividade.fxml"
+                    )
+            );
+
+            Parent root = loader.load();
+            NovaAtividadeControle controle = loader.getController();
+            controle.preencherCampos(dados);
+            controle.setAoSalvar(novosDados -> {
+
+                cardControle.preencherAtividade(
+                        novosDados[0],
+                        "Atividade acadêmica",
+                        novosDados[1],
+                        novosDados[2],
+                        novosDados[3],
+                        "Normal",
+                        "Pendente"
+                );
+
+            });
+
+            Stage janela = new Stage();
+            janela.setTitle("Editar atividade");
+            janela.initModality(Modality.APPLICATION_MODAL);
+            janela.setScene(new Scene(root));
+            janela.setResizable(false);
+            janela.showAndWait();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarErro("Não foi possível editar a atividade.");
         }
     }
 
@@ -122,5 +165,4 @@ public class AtividadesControle {
     public void removerCard(Node card) {
         listaAtividades.getChildren().remove(card);
     }
-
 }

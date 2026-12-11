@@ -5,11 +5,13 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.Node;
+import javafx.scene.control.CheckBox;
+import javafx.scene.text.Text;
 
 public class AtividadeAdicionadaControle {
 
     @FXML
-    private Label tituloLabel;
+    private Text tituloLabel;
 
     @FXML
     private Label descricaoLabel;
@@ -26,6 +28,11 @@ public class AtividadeAdicionadaControle {
     private Node card;
 
     private AtividadesControle telaPrincipal;
+
+    @FXML
+    private CheckBox checkConcluida;
+
+    private Runnable aoEditar;
 
     public void preencherAtividade(
             String titulo,
@@ -61,6 +68,37 @@ public class AtividadeAdicionadaControle {
         confirmacao.showAndWait().ifPresent(resposta -> {
             if (resposta == ButtonType.OK) {
                 telaPrincipal.removerCard(card);
+            }
+        });
+    }
+
+    public void setAoEditar(Runnable aoEditar) {
+        this.aoEditar = aoEditar;
+    }
+
+    @FXML
+    private void editarAtividade() {
+        if (aoEditar != null) {
+            aoEditar.run();
+        }
+    }
+
+    @FXML
+    private void initialize() {
+        checkConcluida.setOnAction(event -> {
+
+            boolean concluida = checkConcluida.isSelected();
+
+            tituloLabel.setStrikethrough(concluida);
+
+            if (checkConcluida.isSelected()) {
+                tituloLabel.setStyle("-fx-font-size: 16px;" + "-fx-font-weight: bold;" + "-fx-text-fill: #999999;" + "-fx-strikethrough: true;"
+                );
+
+            } else {
+                tituloLabel.setStyle("-fx-font-size: 16px;" + "-fx-font-weight: bold;" + "-fx-text-fill: #333333;" + "-fx-strikethrough: false;"
+                );
+
             }
         });
     }

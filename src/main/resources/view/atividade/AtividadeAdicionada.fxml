@@ -1,62 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.control.Button?>
+<?import javafx.scene.text.Text?>
 
-<VBox prefWidth="420.0"
-      minWidth="420.0"
-      prefHeight="140.0"
-      minHeight="140.0"
-      spacing="8.0"
-      style="-fx-background-color: white;
-             -fx-background-radius: 12;
-             -fx-border-color: #E5E0ED;
-             -fx-border-radius: 12;"
-      xmlns="http://javafx.com/javafx/17"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="org.example.view.atividade.AtividadeAdicionadaControle">
+<VBox minHeight="140.0" minWidth="420.0" prefHeight="140.0" prefWidth="420.0" spacing="8.0" style="-fx-background-color: white;              -fx-background-radius: 12;              -fx-border-color: #E5E0ED;              -fx-border-radius: 12;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.view.atividade.AtividadeAdicionadaControle">
 
     <padding>
-        <Insets top="12" right="15" bottom="12" left="15"/>
+        <Insets bottom="12" left="15" right="15" top="12" />
     </padding>
 
     <HBox alignment="CENTER_LEFT" spacing="10.0">
-        <Label fx:id="tituloLabel"
-               text="Título"
-               wrapText="true"
-               style="-fx-font-size: 16px;
-                  -fx-font-weight: bold;
-                  -fx-text-fill: #333333;"
-               HBox.hgrow="ALWAYS"/>
+        <Text fx:id="tituloLabel" style="-fx-font-size: 16px;                   -fx-font-weight: bold;                   -fx-fill: #333333;" text="Título" HBox.hgrow="ALWAYS" />
 
-        <Button text="Excluir"
-                onAction="#excluirAtividade"
-                style="-fx-background-color: #FCE8E8;
-                   -fx-text-fill: #C0392B;
-                   -fx-background-radius: 6;
-                   -fx-cursor: hand;"/>
+        <Button onAction="#excluirAtividade" style="-fx-background-color: #FCE8E8;                    -fx-text-fill: #C0392B;                    -fx-background-radius: 6;                    -fx-cursor: hand;" text="Excluir" />
+      <Button layoutX="65.0" layoutY="10.0" onAction="#editarAtividade" style="-fx-background-color: #EDE5FA;                    -fx-text-fill: #C0392B;                    -fx-background-radius: 6;                    -fx-cursor: hand;" text="Editar" />
 
-        <Label fx:id="descricaoLabel"
-               text="Descrição da atividade"
-               wrapText="true"
-               style="-fx-text-fill: #555555;"/>
+        <Label fx:id="descricaoLabel" style="-fx-text-fill: #555555;" text="Descrição da atividade" wrapText="true" />
     </HBox>
 
-    <HBox spacing="12.0" alignment="CENTER_LEFT">
-        <Label fx:id="disciplinaLabel"
-               text="Disciplina: Java"
-               style="-fx-text-fill: #555555;"/>
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <Label fx:id="disciplinaLabel" style="-fx-text-fill: #555555;" text="Disciplina: Java" />
 
-        <Label fx:id="tipoLabel"
-               text="Tipo: Trabalho"
-               style="-fx-text-fill: #555555;"/>
+        <Label fx:id="tipoLabel" style="-fx-text-fill: #555555;" text="Tipo: Trabalho" />
     </HBox>
 
-    <Label fx:id="dataLabel"
-           text="Entrega: 15/12/2026"
-           style="-fx-text-fill: #555555;"/>
+    <Label fx:id="dataLabel" style="-fx-text-fill: #555555;" text="Entrega: 15/12/2026" />
+   <CheckBox fx:id="checkConcluida" mnemonicParsing="false" text="Concluida" />
 
 </VBox>
