@@ -1,27 +1,26 @@
 package org.example.view.horario;
 
-import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
-import javafx.stage.StageStyle;
-import org.example.view.comum.Navegacao;
-
 import java.io.IOException;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
-import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+import org.example.api.disciplina.controller.DisciplinaController;
+import org.example.api.disciplina.dto.DisciplinaResponse;
+import org.example.api.horario.controller.HorarioController;
+import org.example.api.horario.dto.HorarioResponse;
+import org.example.view.comum.Navegacao;
 
 public class HorarioControle {
 
@@ -32,52 +31,33 @@ public class HorarioControle {
     @FXML private Button btnSex;
 
     @FXML private Label lblDiaSelecionado;
-
-    @FXML private Label lblHoraAula1;
-    @FXML private Label lblNomeAula1;
-    @FXML private Label lblSalaAula1;
-
-    @FXML private Label lblHoraAula2;
-    @FXML private Label lblNomeAula2;
-    @FXML private Label lblSalaAula2;
+    @FXML private VBox listaAulasDia;
 
     @FXML private Label lblProximaMateria;
     @FXML private Label lblProximoHorario;
     @FXML private Label lblProximoLocal;
 
-    private static final List<String[]> horarios = new ArrayList<>();
+    private final HorarioController horarioController = new HorarioController();
+    private final DisciplinaController disciplinaController = new DisciplinaController();
     private String diaSelecionado = "Segunda-feira";
 
     private static final String ESTILO_SELECIONADO =
-            "-fx-background-color: #9364e8;" +
-                    "-fx-text-fill: #ffffff;" +
-                    "-fx-font-size: 10px;" +
-                    "-fx-font-weight: bold;" +
-                    "-fx-background-radius: 12;";
+            "-fx-background-color: #9364e8;"
+            + "-fx-text-fill: #ffffff;"
+            + "-fx-font-size: 10px;"
+            + "-fx-font-weight: bold;"
+            + "-fx-background-radius: 12;";
 
     private static final String ESTILO_NORMAL =
-            "-fx-background-color: #ffffff;" +
-                    "-fx-text-fill: #29252f;" +
-                    "-fx-border-color: #c0c0c0;" +
-                    "-fx-border-radius: 12;" +
-                    "-fx-background-radius: 12;" +
-                    "-fx-font-size: 10px;";
+            "-fx-background-color: #ffffff;"
+            + "-fx-text-fill: #29252f;"
+            + "-fx-border-color: #c0c0c0;"
+            + "-fx-border-radius: 12;"
+            + "-fx-background-radius: 12;"
+            + "-fx-font-size: 10px;";
 
     @FXML
     public void initialize() {
-        lblDiaSelecionado.setStyle("-fx-text-fill: #1c1c1e; -fx-font-size: 11px; -fx-font-weight: bold;");
-        lblProximaMateria.setStyle("-fx-text-fill: #1c1c1e; -fx-font-size: 11px; -fx-font-weight: bold;");
-        lblProximoHorario.setStyle("-fx-text-fill: #1c1c1e; -fx-font-size: 10px; -fx-font-weight: bold;");
-        lblProximoLocal.setStyle("-fx-text-fill: #3a383e; -fx-font-size: 8.5px;");
-
-        lblHoraAula1.setStyle("-fx-text-fill: #1c1c1e; -fx-font-size: 9.5px; -fx-font-weight: bold;");
-        lblNomeAula1.setStyle("-fx-text-fill: #1c1c1e; -fx-font-size: 11px; -fx-font-weight: bold;");
-        lblSalaAula1.setStyle("-fx-text-fill: #555555; -fx-font-size: 8.5px;");
-
-        lblHoraAula2.setStyle("-fx-text-fill: #1c1c1e; -fx-font-size: 9.5px; -fx-font-weight: bold;");
-        lblNomeAula2.setStyle("-fx-text-fill: #1c1c1e; -fx-font-size: 11px; -fx-font-weight: bold;");
-        lblSalaAula2.setStyle("-fx-text-fill: #555555; -fx-font-size: 8.5px;");
-
         DayOfWeek hoje = LocalDate.now().getDayOfWeek();
         switch (hoje) {
             case TUESDAY -> selecionarDia("Terça-feira");
@@ -86,33 +66,14 @@ public class HorarioControle {
             case FRIDAY -> selecionarDia("Sexta-feira");
             default -> selecionarDia("Segunda-feira");
         }
-
         atualizarProximaAula();
     }
 
-    @FXML
-    private void abrirInicio(ActionEvent event) {
-        Navegacao.trocarTela("/view/inicio/Inicio.fxml", (Node) event.getSource());
-    }
-
-    @FXML
-    private void abrirDisciplinas(ActionEvent event) {
-        Navegacao.trocarTela("/view/disciplina/Disciplinas.fxml", (Node) event.getSource());
-    }
-
-    @FXML
-    private void abrirHorarios(ActionEvent event) {
-    }
-
-    @FXML
-    private void abrirNotas(ActionEvent event) {
-        Navegacao.trocarTela("/view/nota/Notas.fxml", (Node) event.getSource());
-    }
-
-    @FXML
-    private void abrirAtividades(ActionEvent event) {
-        Navegacao.trocarTela("/view/atividade/Atividades.fxml", (Node) event.getSource());
-    }
+    @FXML private void abrirInicio(ActionEvent event) { Navegacao.trocarTela("/view/inicio/Inicio.fxml", (Node) event.getSource()); }
+    @FXML private void abrirDisciplinas(ActionEvent event) { Navegacao.trocarTela("/view/disciplina/Disciplinas.fxml", (Node) event.getSource()); }
+    @FXML private void abrirHorarios(ActionEvent event) { }
+    @FXML private void abrirNotas(ActionEvent event) { Navegacao.trocarTela("/view/nota/Notas.fxml", (Node) event.getSource()); }
+    @FXML private void abrirAtividades(ActionEvent event) { Navegacao.trocarTela("/view/atividade/Atividades.fxml", (Node) event.getSource()); }
 
     @FXML private void selecionarSeg() { selecionarDia("Segunda-feira"); }
     @FXML private void selecionarTer() { selecionarDia("Terça-feira"); }
@@ -144,138 +105,113 @@ public class HorarioControle {
     @FXML
     private void adicionarHorario(ActionEvent event) {
         try {
+            List<DisciplinaResponse> disciplinas = disciplinaController.listarTodas();
+            if (disciplinas.isEmpty()) {
+                Navegacao.mostrarAlerta(Alert.AlertType.WARNING, "Atenção", null,
+                        "Cadastre pelo menos uma disciplina antes de adicionar um horário.");
+                return;
+            }
+
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/horario/AdicionarHorario.fxml"));
             Parent root = loader.load();
 
             AdicionarHorarioControle controller = loader.getController();
-            controller.prepararDados(horarios, diaSelecionado);
+            controller.prepararDados(horarioController, disciplinas, diaSelecionado);
 
-            Stage modal = criarJanelaModal(root, event);
+            Stage modal = Navegacao.criarJanelaModal(root, (Node) event.getSource(), true);
             modal.showAndWait();
 
             atualizarAulas();
             atualizarProximaAula();
-
-        } catch (IOException e) {
-            e.printStackTrace();
+        } catch (Exception e) {
+            Navegacao.mostrarAlerta(Alert.AlertType.ERROR, "Erro", "Erro ao abrir cadastro de horário", e.getMessage());
         }
     }
 
     @FXML
     private void gerenciarHorarios(ActionEvent event) {
-        if (horarios.isEmpty()) {
-            Alert alerta = new Alert(Alert.AlertType.INFORMATION);
-            alerta.setTitle("Editar horários");
-            alerta.setHeaderText(null);
-            alerta.setContentText("Você ainda não possui horários cadastrados.");
-            alerta.showAndWait();
-            return;
-        }
-
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("view/horario/EditarHorario.fxml"));
+            List<HorarioResponse> todos = horarioController.listarTodos();
+            if (todos.isEmpty()) {
+                Navegacao.mostrarAlerta(Alert.AlertType.INFORMATION, "Editar horários", null,
+                        "Você ainda não possui horários cadastrados.");
+                return;
+            }
+
+            List<DisciplinaResponse> disciplinas = disciplinaController.listarTodas();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/horario/EditarHorario.fxml"));
             Parent root = loader.load();
 
             EditarHorarioControle controller = loader.getController();
-            controller.prepararDados(horarios);
+            controller.prepararDados(horarioController, todos, disciplinas);
 
-            Stage modal = criarJanelaModal(root, event);
+            Stage modal = Navegacao.criarJanelaModal(root, (Node) event.getSource(), true);
             modal.showAndWait();
 
             atualizarAulas();
             atualizarProximaAula();
-
-        } catch (IOException e) {
-            e.printStackTrace();
+        } catch (IOException | RuntimeException e) {
+            Navegacao.mostrarAlerta(Alert.AlertType.ERROR, "Erro", "Erro ao abrir edição de horários", e.getMessage());
         }
-    }
-
-    private Stage criarJanelaModal(Parent root, ActionEvent event) {
-        Stage stageModal = new Stage();
-        stageModal.initStyle(StageStyle.UNDECORATED);
-        stageModal.initModality(Modality.APPLICATION_MODAL);
-        stageModal.initOwner(((Node) event.getSource()).getScene().getWindow());
-        stageModal.setScene(new Scene(root));
-        return stageModal;
     }
 
     private void atualizarAulas() {
-        List<String[]> aulasDoDia = horarios.stream()
-                .filter(h -> h[1].equals(diaSelecionado))
-                .sorted(Comparator.comparing(h -> extrairHoraInicio(h[2])))
-                .toList();
+        listaAulasDia.getChildren().clear();
+        try {
+            List<HorarioResponse> aulasDoDia = horarioController.listarPorDia(diaSelecionado);
+            if (aulasDoDia.isEmpty()) {
+                Label vazio = new Label("Nenhuma aula cadastrada para " + diaSelecionado + ".");
+                vazio.setStyle("-fx-text-fill: #666666; -fx-font-size: 11px;");
+                listaAulasDia.getChildren().add(vazio);
+                return;
+            }
 
-        if (!aulasDoDia.isEmpty()) {
-            String[] aula1 = aulasDoDia.get(0);
-            lblHoraAula1.setText(aula1[2]);
-            lblNomeAula1.setText(aula1[0]);
-            lblSalaAula1.setText(aula1[3]);
-        } else {
-            lblHoraAula1.setText("00:00 – 00:00");
-            lblNomeAula1.setText("Nenhuma aula cadastrada");
-            lblSalaAula1.setText("");
-        }
+            for (HorarioResponse aula : aulasDoDia) {
+                HBox linha = new HBox(12.0);
+                linha.setPadding(new Insets(8, 12, 8, 12));
+                linha.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 8;");
 
-        if (aulasDoDia.size() >= 2) {
-            String[] aula2 = aulasDoDia.get(1);
-            lblHoraAula2.setText(aula2[2]);
-            lblNomeAula2.setText(aula2[0]);
-            lblSalaAula2.setText(aula2[3]);
-        } else {
-            lblHoraAula2.setText("00:00 – 00:00");
-            lblNomeAula2.setText("Nenhuma outra aula");
-            lblSalaAula2.setText("");
+                Label lblHora = new Label(aula.horarioFormatado());
+                lblHora.setMinWidth(85.0);
+                lblHora.setStyle("-fx-text-fill: #7A4CD1; -fx-font-size: 10px; -fx-font-weight: bold;");
+
+                VBox info = new VBox(2.0);
+                Label lblNome = new Label(aula.nomeDisciplina());
+                lblNome.setStyle("-fx-text-fill: #1c1c1e; -fx-font-size: 11px; -fx-font-weight: bold;");
+                String obs = (aula.observacao() != null && !aula.observacao().isBlank())
+                        ? aula.observacao()
+                        : "Sem observação";
+                Label lblObs = new Label(obs);
+                lblObs.setStyle("-fx-text-fill: #555555; -fx-font-size: 9px;");
+
+                info.getChildren().addAll(lblNome, lblObs);
+                linha.getChildren().addAll(lblHora, info);
+                listaAulasDia.getChildren().add(linha);
+            }
+        } catch (Exception e) {
+            Navegacao.mostrarAlerta(Alert.AlertType.ERROR, "Erro", "Não foi possível carregar horários", e.getMessage());
         }
     }
 
     private void atualizarProximaAula() {
-        LocalDate hoje = LocalDate.now();
-        LocalTime agora = LocalTime.now();
-        String[] proximaAula = null;
-
-        for (int i = 0; i < 7; i++) {
-            String dia = converterDia(hoje.plusDays(i).getDayOfWeek());
-            final int deslocamento = i;
-
-            proximaAula = horarios.stream()
-                    .filter(h -> h[1].equals(dia))
-                    .filter(h -> deslocamento != 0 || extrairHoraInicio(h[2]).isAfter(agora))
-                    .min(Comparator.comparing(h -> extrairHoraInicio(h[2])))
-                    .orElse(null);
-
-            if (proximaAula != null) {
-                break;
-            }
-        }
-
-        if (proximaAula != null) {
-            lblProximaMateria.setText(proximaAula[0]);
-            lblProximoHorario.setText("🕒 " + proximaAula[2]);
-            lblProximoLocal.setText(proximaAula[1] + " - " + proximaAula[3]);
-        } else {
-            lblProximaMateria.setText("Nenhuma próxima aula");
-            lblProximoHorario.setText("🕒 00:00 – 00:00");
-            lblProximoLocal.setText("Não existem aulas cadastradas.");
-        }
-    }
-
-    private LocalTime extrairHoraInicio(String horarioTexto) {
         try {
-            String inicioStr = horarioTexto.split("[-–]")[0].trim();
-            return LocalTime.parse(inicioStr, DateTimeFormatter.ofPattern("HH:mm"));
+            HorarioResponse proximaAula = horarioController.buscarProximaAula();
+            if (proximaAula != null) {
+                lblProximaMateria.setText(proximaAula.nomeDisciplina());
+                lblProximoHorario.setText(proximaAula.horarioFormatado());
+                String obs = (proximaAula.observacao() != null && !proximaAula.observacao().isBlank())
+                        ? " - " + proximaAula.observacao()
+                        : "";
+                lblProximoLocal.setText(proximaAula.diaSemana() + obs);
+            } else {
+                lblProximaMateria.setText("Nenhuma próxima aula");
+                lblProximoHorario.setText("00:00 – 00:00");
+                lblProximoLocal.setText("Não existem aulas cadastradas.");
+            }
         } catch (Exception e) {
-            return LocalTime.MAX;
+            lblProximaMateria.setText("Erro ao consultar horários");
+            lblProximoHorario.setText("00:00 – 00:00");
+            lblProximoLocal.setText("");
         }
-    }
-
-    private String converterDia(DayOfWeek dia) {
-        return switch (dia) {
-            case MONDAY -> "Segunda-feira";
-            case TUESDAY -> "Terça-feira";
-            case WEDNESDAY -> "Quarta-feira";
-            case THURSDAY -> "Quinta-feira";
-            case FRIDAY -> "Sexta-feira";
-            default -> "";
-        };
     }
 }

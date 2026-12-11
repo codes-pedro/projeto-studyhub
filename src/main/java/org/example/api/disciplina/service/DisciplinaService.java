@@ -8,131 +8,166 @@ import org.example.api.disciplina.dto.DisciplinaResponse;
 import org.example.api.disciplina.repositorio.DisciplinaRepositorio;
 import org.example.infra.exceptions.NaoEncontradoException;
 
-// Classe responsavel pelas regras de negocio e validacoes das disciplinas
+/**
+ * Camada de regras de negócio e cálculo de média das disciplinas.
+ */
 public class DisciplinaService {
-	private final DisciplinaRepositorio repositorio;
 
-	public DisciplinaService(DisciplinaRepositorio repositorio) {
-		this.repositorio = repositorio;
-	}
+    private static final String PROFESSOR_PADRAO = "Professor não informado";
 
-	public DisciplinaResponse cadastrarDisciplina(DisciplinaRequest req) {
-		if (req == null) {
-			throw new IllegalArgumentException("Dados da disciplina nao informados.");
-		}
-		validarNome(req.nomeDisciplina());
-		validarProfessor(req.nomeProfessor());
-		validarNota(req.nota());
-		String nomeLimpo = req.nomeDisciplina().trim();
-		String professorLimpo = req.nomeProfessor().trim();
-		verificarDuplicidade(nomeLimpo, null);
-		Disciplina nova = new Disciplina(nomeLimpo, professorLimpo, req.nota());
-		Disciplina salva = repositorio.salvar(nova);
-		return DisciplinaResponse.fromEntity(salva);
-	}
+    private final DisciplinaRepositorio repositorio;
 
-	public List<DisciplinaResponse> listarTodas() {
-		List<DisciplinaResponse> respostas = new ArrayList<>();
-		for (Disciplina d : repositorio.listarTodas()) {
-			respostas.add(DisciplinaResponse.fromEntity(d));
-		}
-		return respostas;
-	}
+    public DisciplinaService(DisciplinaRepositorio repositorio) {
+        this.repositorio = repositorio;
+    }
 
-	public List<DisciplinaResponse> buscarPorNome(String nomeDisciplina) {
-		if (nomeDisciplina == null || nomeDisciplina.isBlank()) {
-			return listarTodas();
-		}
-		List<DisciplinaResponse> respostas = new ArrayList<>();
-		for (Disciplina d : repositorio.buscarPorNome(nomeDisciplina.trim())) {
-			respostas.add(DisciplinaResponse.fromEntity(d));
-		}
-		return respostas;
-	}
+    public DisciplinaResponse cadastrarDisciplina(DisciplinaRequest req) {
+        if (req == null) {
+            throw new IllegalArgumentException("Dados da disciplina não informados.");
+        }
+        validarNome(req.nomeDisciplina());
+        validarNota(req.notaPrimeiraUnidade());
+        validarNota(req.notaSegundaUnidade());
 
-	public DisciplinaResponse buscarPorId(Long idDisciplina) {
-		return DisciplinaResponse.fromEntity(buscarEntidadePorId(idDisciplina));
-	}
+        String nomeLimpo = req.nomeDisciplina().trim();
+        String professorLimpo = normalizarProfessor(req.nomeProfessor());
+        verificarDuplicidade(nomeLimpo, null);
 
-	public DisciplinaResponse atualizarDisciplina(Long idDisciplina, DisciplinaRequest req) {
-		if (req == null) {
-			throw new IllegalArgumentException("Dados de atualizacao nao informados.");
-		}
-		Disciplina existente = buscarEntidadePorId(idDisciplina);
-		if (req.nomeDisciplina() != null) {
-			validarNome(req.nomeDisciplina());
-			verificarDuplicidade(req.nomeDisciplina().trim(), idDisciplina);
-		}
-		if (req.nomeProfessor() != null) {
-			validarProfessor(req.nomeProfessor());
-		}
-		validarNota(req.nota());
-		existente.atualizarDados(req.nomeDisciplina(), req.nomeProfessor(), req.nota());
-		repositorio.atualizar(existente);
-		return DisciplinaResponse.fromEntity(existente);
-	}
+        Disciplina nova = new Disciplina(nomeLimpo, professorLimpo, req.notaPrimeiraUnidade(), req.notaSegundaUnidade());
+        Disciplina salva = repositorio.salvar(nova);
+        return toResponse(salva);
+    }
 
-	public DisciplinaResponse atualizarNota(Long idDisciplina, Double novaNota) {
-		Disciplina existente = buscarEntidadePorId(idDisciplina);
-		validarNota(novaNota);
-		existente.atualizarNota(novaNota);
-		repositorio.definirNota(idDisciplina, novaNota);
-		return DisciplinaResponse.fromEntity(existente);
-	}
+    public List<DisciplinaResponse> listarTodas() {
+        List<DisciplinaResponse> respostas = new ArrayList<>();
+        for (Disciplina d : repositorio.listarTodas()) {
+            respostas.add(toResponse(d));
+        }
+        return respostas;
+    }
 
-	public DisciplinaResponse calcularESalvarMediaAritmetica(Long idDisciplina, List<Double> notas) {
-		Disciplina existente = buscarEntidadePorId(idDisciplina);
-		if (notas == null || notas.isEmpty()) {
-			throw new IllegalArgumentException("Informe pelo menos uma nota para calcular a media.");
-		}
-		double soma = 0.0;
-		for (Double n : notas) {
-			validarNota(n);
-			soma += n;
-		}
-		double media = soma / notas.size();
-		existente.atualizarNota(media);
-		repositorio.definirNota(idDisciplina, media);
-		return DisciplinaResponse.fromEntity(existente);
-	}
+    public List<DisciplinaResponse> buscarPorNome(String termo) {
+        if (termo == null || termo.isBlank()) {
+            return listarTodas();
+        }
+        List<DisciplinaResponse> respostas = new ArrayList<>();
+        for (Disciplina d : repositorio.buscarPorNomeOuProfessor(termo.trim())) {
+            respostas.add(toResponse(d));
+        }
+        return respostas;
+    }
 
-	public void deletarDisciplina(Long idDisciplina) {
-		buscarEntidadePorId(idDisciplina);
-		repositorio.deletar(idDisciplina);
-	}
+    public DisciplinaResponse buscarPorId(Long idDisciplina) {
+        return toResponse(buscarEntidadePorId(idDisciplina));
+    }
 
-	private Disciplina buscarEntidadePorId(Long idDisciplina) {
-		if (idDisciplina == null || idDisciplina <= 0) {
-			throw new IllegalArgumentException("ID da disciplina invalido.");
-		}
-		return repositorio.buscarPorId(idDisciplina)
-				.orElseThrow(() -> new NaoEncontradoException("Disciplina nao encontrada."));
-	}
+    public DisciplinaResponse atualizarDisciplina(Long idDisciplina, DisciplinaRequest req) {
+        if (req == null) {
+            throw new IllegalArgumentException("Dados de atualização não informados.");
+        }
+        Disciplina existente = buscarEntidadePorId(idDisciplina);
+        if (req.nomeDisciplina() != null) {
+            validarNome(req.nomeDisciplina());
+            verificarDuplicidade(req.nomeDisciplina().trim(), idDisciplina);
+        }
+        String professorNormalizado = req.nomeProfessor() != null
+                ? normalizarProfessor(req.nomeProfessor())
+                : existente.getNomeProfessor();
 
-	private void validarNome(String nome) {
-		if (nome == null || nome.isBlank()) {
-			throw new IllegalArgumentException("O nome da disciplina e obrigatorio.");
-		}
-	}
+        existente.atualizarDados(req.nomeDisciplina(), professorNormalizado);
+        repositorio.atualizar(existente);
+        return toResponse(existente);
+    }
 
-	private void validarProfessor(String nomeProfessor) {
-		if (nomeProfessor == null || nomeProfessor.isBlank()) {
-			throw new IllegalArgumentException("O nome do professor e obrigatorio.");
-		}
-	}
+    public DisciplinaResponse atualizarUnidade(Long idDisciplina, int unidade, Double valorNota) {
+        if (unidade != 1 && unidade != 2) {
+            throw new IllegalArgumentException("Unidade inválida. Informe 1 ou 2.");
+        }
+        validarNota(valorNota);
+        Disciplina existente = buscarEntidadePorId(idDisciplina);
 
-	private void validarNota(Double nota) {
-		if (nota != null && (nota < 0.0 || nota > 10.0)) {
-			throw new IllegalArgumentException("A nota deve estar entre 0 e 10.");
-		}
-	}
+        Double nota1 = existente.getNotaPrimeiraUnidade();
+        Double nota2 = existente.getNotaSegundaUnidade();
+        if (unidade == 1) {
+            nota1 = valorNota;
+        } else {
+            nota2 = valorNota;
+        }
 
-	private void verificarDuplicidade(String nomeDisciplina, Long idIgnorar) {
-		for (Disciplina d : repositorio.listarTodas()) {
-			boolean mesmoId = idIgnorar != null && d.getIdDisciplina().equals(idIgnorar);
-			if (!mesmoId && d.getNomeDisciplina().equalsIgnoreCase(nomeDisciplina)) {
-				throw new IllegalArgumentException("Ja existe uma disciplina cadastrada com esse nome.");
-			}
-		}
-	}
+        existente.atualizarNotas(nota1, nota2);
+        repositorio.definirNotas(idDisciplina, nota1, nota2);
+        return toResponse(existente);
+    }
+
+    public void deletarDisciplina(Long idDisciplina) {
+        buscarEntidadePorId(idDisciplina);
+        repositorio.deletar(idDisciplina);
+    }
+
+    /**
+     * Calcula a média apenas quando as duas unidades estiverem preenchidas; caso contrário retorna null.
+     */
+    public Double calcularMedia(Double notaPrimeiraUnidade, Double notaSegundaUnidade) {
+        if (notaPrimeiraUnidade != null && notaSegundaUnidade != null) {
+            return (notaPrimeiraUnidade + notaSegundaUnidade) / 2.0;
+        }
+        return null;
+    }
+
+    /**
+     * Calcula a média geral considerando apenas disciplinas que já possuem ambas as notas lançadas.
+     */
+    public Double calcularMediaGeral() {
+        double soma = 0.0;
+        int qtd = 0;
+        for (Disciplina d : repositorio.listarTodas()) {
+            Double media = calcularMedia(d.getNotaPrimeiraUnidade(), d.getNotaSegundaUnidade());
+            if (media != null) {
+                soma += media;
+                qtd++;
+            }
+        }
+        return qtd > 0 ? (soma / qtd) : null;
+    }
+
+    private DisciplinaResponse toResponse(Disciplina d) {
+        Double media = calcularMedia(d.getNotaPrimeiraUnidade(), d.getNotaSegundaUnidade());
+        return DisciplinaResponse.fromEntity(d, media);
+    }
+
+    private Disciplina buscarEntidadePorId(Long idDisciplina) {
+        if (idDisciplina == null || idDisciplina <= 0) {
+            throw new IllegalArgumentException("ID da disciplina inválido.");
+        }
+        return repositorio.buscarPorId(idDisciplina)
+                .orElseThrow(() -> new NaoEncontradoException("Disciplina não encontrada."));
+    }
+
+    private void validarNome(String nome) {
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException("O nome da disciplina é obrigatório.");
+        }
+    }
+
+    private String normalizarProfessor(String nomeProfessor) {
+        if (nomeProfessor == null || nomeProfessor.isBlank()) {
+            return PROFESSOR_PADRAO;
+        }
+        return nomeProfessor.trim();
+    }
+
+    private void validarNota(Double nota) {
+        if (nota != null && (nota < 0.0 || nota > 10.0)) {
+            throw new IllegalArgumentException("A nota deve estar entre 0 e 10.");
+        }
+    }
+
+    private void verificarDuplicidade(String nomeDisciplina, Long idIgnorar) {
+        for (Disciplina d : repositorio.listarTodas()) {
+            boolean mesmoId = idIgnorar != null && d.getIdDisciplina().equals(idIgnorar);
+            if (!mesmoId && d.getNomeDisciplina().equalsIgnoreCase(nomeDisciplina)) {
+                throw new IllegalArgumentException("Já existe uma disciplina cadastrada com esse nome.");
+            }
+        }
+    }
 }

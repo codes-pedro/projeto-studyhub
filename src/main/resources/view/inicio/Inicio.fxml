@@ -11,7 +11,8 @@
       <Label layoutX="16.0" layoutY="22.0" style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;" text="S T U D Y&#10;H U B">
          <font>
             <Font name="Microsoft Sans Serif" size="12.0" />
-         </font></Label>
+         </font>
+      </Label>
 
       <Button alignment="BASELINE_LEFT" layoutX="12.0" layoutY="85.0" onAction="#abrirInicio" prefWidth="88.0" style="-fx-background-color: #7A4CD1; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-background-radius: 4;" text="Início" />
       <Button alignment="BASELINE_LEFT" layoutX="12.0" layoutY="115.0" onAction="#abrirDisciplinas" prefWidth="88.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 11px;" text="Disciplinas" />
@@ -19,29 +20,35 @@
       <Button alignment="BASELINE_LEFT" layoutX="12.0" layoutY="175.0" onAction="#abrirNotas" prefWidth="88.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 11px;" text="Notas" />
       <Button alignment="BASELINE_LEFT" layoutX="12.0" layoutY="205.0" onAction="#abrirAtividades" prefWidth="88.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 11px;" text="Atividades" />
 
-      <Label fx:id="lblSaudacao" layoutX="130.0" layoutY="20.0" style="-fx-text-fill: black; -fx-font-size: 20px; -fx-font-weight: bold;" text="Olá, usuário!" />
+      <Label fx:id="lblSaudacao" layoutX="130.0" layoutY="20.0" style="-fx-text-fill: black; -fx-font-size: 20px; -fx-font-weight: bold;" text="Olá, estudante!" />
       <Label layoutX="130.0" layoutY="46.0" style="-fx-text-fill: #000000; -fx-font-size: 10px;" text="Bem-vindo(a) ao seu espaço acadêmico!" />
-      <Rectangle arcHeight="8.0" arcWidth="8.0" fill="WHITE" height="68.0" layoutX="286.0" layoutY="119.0" width="130.0" />
 
+      <Label alignment="CENTER" layoutX="144.0" layoutY="87.0" prefWidth="102.0" style="-fx-text-fill: #000000; -fx-font-size: 14px;" text="Disciplinas" />
       <Rectangle arcHeight="8.0" arcWidth="8.0" fill="WHITE" height="68.0" layoutX="130.0" layoutY="119.0" width="130.0" />
       <Label fx:id="lblQtdDisciplinas" alignment="CENTER" layoutX="144.0" layoutY="138.0" prefWidth="102.0" style="-fx-text-fill: #9364E8; -fx-font-size: 20px; -fx-font-weight: bold;" text="0" />
-      <Rectangle arcHeight="8.0" arcWidth="8.0" fill="WHITE" height="68.0" layoutX="444.0" layoutY="119.0" width="130.0" />
-      <Label alignment="CENTER" layoutX="144.0" layoutY="87.0" prefWidth="102.0" style="-fx-text-fill: #000000; -fx-font-size: 14px;" text="Disciplinas" />
-      <Label fx:id="lblQtdPendentes" alignment="CENTER" layoutX="300.0" layoutY="138.0" prefWidth="102.0" style="-fx-text-fill: #9364E8; -fx-font-size: 20px; -fx-font-weight: bold;" text="0" />
+
       <Label alignment="CENTER" layoutX="300.0" layoutY="87.0" prefWidth="102.0" style="-fx-text-fill: #000000; -fx-font-size: 14px;" text="Pendentes" />
-      <Label fx:id="lblMediaGeral" alignment="CENTER" layoutX="458.0" layoutY="138.0" prefWidth="102.0" style="-fx-text-fill: #9364E8; -fx-font-size: 20px; -fx-font-weight: bold;" text="0" />
-      <Label alignment="CENTER" layoutX="458.0" layoutY="87.0" prefWidth="102.0" style="-fx-text-fill: #000000; -fx-font-size: 14px;" text="Sua Média Geral" />
+      <Rectangle arcHeight="8.0" arcWidth="8.0" fill="WHITE" height="68.0" layoutX="286.0" layoutY="119.0" width="130.0" />
+      <Label fx:id="lblQtdPendentes" alignment="CENTER" layoutX="300.0" layoutY="138.0" prefWidth="102.0" style="-fx-text-fill: #9364E8; -fx-font-size: 20px; -fx-font-weight: bold;" text="0" />
+
+      <Label alignment="CENTER" layoutX="444.0" layoutY="87.0" prefWidth="130.0" style="-fx-text-fill: #000000; -fx-font-size: 14px;" text="Sua Média Geral" />
+      <Rectangle arcHeight="8.0" arcWidth="8.0" fill="WHITE" height="68.0" layoutX="444.0" layoutY="119.0" width="130.0" />
+      <Label fx:id="lblMediaGeral" alignment="CENTER" layoutX="458.0" layoutY="138.0" prefWidth="102.0" style="-fx-text-fill: #9364E8; -fx-font-size: 20px; -fx-font-weight: bold;" text="" />
 
       <Label layoutX="130.0" layoutY="196.0" style="-fx-text-fill: #000000; -fx-font-size: 13px; -fx-font-weight: bold;" text="Continue de onde parou" />
-      <Hyperlink layoutX="338.0" layoutY="201.0" style="-fx-text-fill: #9364E8; -fx-font-size: 9px;" text="Ver histórico →" />
+      <Hyperlink layoutX="334.0" layoutY="198.0" onAction="#abrirAtividades" style="-fx-text-fill: #7A4CD1; -fx-font-size: 9.5px; -fx-font-weight: bold;" text="Ver histórico →" />
 
       <Rectangle arcHeight="6.0" arcWidth="6.0" fill="#ffffff" height="58.0" layoutX="130.0" layoutY="230.0" width="275.0" />
+      <Label fx:id="lblCard1Titulo" layoutX="142.0" layoutY="240.0" prefWidth="250.0" style="-fx-text-fill: #1c1c1e; -fx-font-size: 11px; -fx-font-weight: bold;" text="Próxima aula" />
+      <Label fx:id="lblCard1Subtitulo" layoutX="142.0" layoutY="259.0" prefWidth="250.0" style="-fx-text-fill: #555555; -fx-font-size: 10px;" text="Nenhum horário cadastrado." />
 
       <Rectangle arcHeight="6.0" arcWidth="6.0" fill="#ffffff" height="58.0" layoutX="130.0" layoutY="295.0" width="275.0" />
+      <Label fx:id="lblCard2Titulo" layoutX="142.0" layoutY="305.0" prefWidth="250.0" style="-fx-text-fill: #1c1c1e; -fx-font-size: 11px; -fx-font-weight: bold;" text="Atividade recente" />
+      <Label fx:id="lblCard2Subtitulo" layoutX="142.0" layoutY="324.0" prefWidth="250.0" style="-fx-text-fill: #555555; -fx-font-size: 10px;" text="Nenhuma atividade cadastrada." />
 
-      <Rectangle arcHeight="8.0" arcWidth="8.0" fill="#ac96cd" height="125.0" layoutX="418.0" layoutY="226.0" width="156.0" />
-      <Label layoutX="428.0" layoutY="239.0" style="-fx-text-fill: #000000; -fx-font-size: 11px; -fx-font-weight: bold;" text="Próximas Atividades" />
-      <Label layoutX="432.0" layoutY="259.0" style="-fx-text-fill: #000000; -fx-font-size: 9px;" text="Nenhuma atividade para&#10;a próxima semana!" />
-      <Hyperlink layoutX="522.0" layoutY="285.0" style="-fx-text-fill: rgb(158 110 228 / 0.58); -fx-font-size: 9px; -fx-font-weight: bold;" text="Ver tudo" />
+      <Rectangle arcHeight="8.0" arcWidth="8.0" fill="#ac96cd" height="127.0" layoutX="418.0" layoutY="226.0" width="156.0" />
+      <Label layoutX="428.0" layoutY="236.0" style="-fx-text-fill: #1c1c1e; -fx-font-size: 11px; -fx-font-weight: bold;" text="Próximas Atividades" />
+      <VBox fx:id="boxProximasAtividades" layoutX="428.0" layoutY="256.0" prefHeight="66.0" prefWidth="136.0" spacing="4.0" />
+      <Hyperlink layoutX="518.0" layoutY="326.0" onAction="#abrirAtividades" style="-fx-text-fill: #3E1F75; -fx-font-size: 9.5px; -fx-font-weight: bold;" text="Ver tudo" />
    </children>
 </AnchorPane>

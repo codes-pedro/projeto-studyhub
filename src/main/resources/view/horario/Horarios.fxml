@@ -16,39 +16,37 @@
         <Button alignment="BASELINE_LEFT" layoutX="12.0" layoutY="205.0" onAction="#abrirAtividades" prefWidth="88.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 11px;" text="Atividades" />
 
         <Label layoutX="130.0" layoutY="16.0" style="-fx-text-fill: #1c1c1e; -fx-font-size: 18px; -fx-font-weight: bold;" text="Minha Grade de Horários" />
-        <Button layoutX="528.0" layoutY="16.0" onAction="#adicionarHorario" prefHeight="24.0" prefWidth="48.0" style="-fx-background-color: #9364E8; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 5;" text="+" />
+        <Button layoutX="528.0" layoutY="16.0" onAction="#adicionarHorario" prefHeight="24.0" prefWidth="48.0" style="-fx-background-color: #9364E8; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;" text="+" />
 
-        <Label layoutX="130.0" layoutY="50.0" style="-fx-text-fill: #1c1c1e; -fx-font-size: 11px; -fx-font-weight: bold;" text="Próximas aulas" />
-        <Rectangle arcHeight="10.0" arcWidth="10.0" fill="#b5b5b5" height="58.0" layoutX="130.0" layoutY="68.0" stroke="#45424A" width="446.0" />
-        <Label fx:id="lblProximaMateria" layoutX="142.0" layoutY="74.0" style="-fx-text-fill: rgb(117 89 157 / 0.1); -fx-font-size: 11px; -fx-font-weight: bold;" text="Titulo" />
+        <Label layoutX="130.0" layoutY="50.0" style="-fx-text-fill: #1c1c1e; -fx-font-size: 11px; -fx-font-weight: bold;" text="Próxima aula" />
+        <Rectangle arcHeight="10.0" arcWidth="10.0" fill="#ffffff" height="58.0" layoutX="130.0" layoutY="68.0" stroke="#9364e8" width="446.0" />
+        <Label fx:id="lblProximaMateria" layoutX="142.0" layoutY="74.0" style="-fx-text-fill: #1c1c1e; -fx-font-size: 11px; -fx-font-weight: bold;" text="Nenhuma próxima aula" />
         <Label alignment="CENTER" layoutX="515.0" layoutY="74.0" prefHeight="16.0" prefWidth="50.0" style="-fx-background-color: #2c7848; -fx-text-fill: #beffba; -fx-font-size: 8.5px; -fx-font-weight: bold; -fx-background-radius: 8;" text="Próxima" />
-        <Label fx:id="lblProximoHorario" layoutX="142.0" layoutY="91.0" style="-fx-text-fill: rgb(117 89 157 / 0.1); -fx-font-size: 10px; -fx-font-weight: bold;" text="🕒 00:00 – 00:00" />
-        <Label fx:id="lblProximoLocal" layoutX="142.0" layoutY="107.0" style="-fx-text-fill: rgb(117 89 157 / 0.1); -fx-font-size: 8.5px;" text="Dia da semana - Informação/Observação" />
+        <Label fx:id="lblProximoHorario" layoutX="142.0" layoutY="91.0" style="-fx-text-fill: #1c1c1e; -fx-font-size: 10px; -fx-font-weight: bold;" text="00:00 – 00:00" />
+        <Label fx:id="lblProximoLocal" layoutX="142.0" layoutY="107.0" style="-fx-text-fill: #555555; -fx-font-size: 8.5px;" text="Não existem aulas cadastradas." />
 
-        <Line endX="576.0" layoutY="135.0" startX="130.0" stroke="#3A383E" />
+        <Line endX="576.0" layoutY="135.0" startX="130.0" stroke="#cccccc" />
 
-        <Label layoutX="130.0" layoutY="142.0" style="-fx-text-fill: rgb(117 89 157 / 0.1); -fx-font-size: 11px; -fx-font-weight: bold;" text="Minha semana" />
-        <Label layoutX="488.0" layoutY="143.0" style="-fx-text-fill: rgb(117 89 157 / 0.1); -fx-font-size: 8.5px;" text="Horários cadastrados" />
+        <Label layoutX="130.0" layoutY="142.0" style="-fx-text-fill: #1c1c1e; -fx-font-size: 11px; -fx-font-weight: bold;" text="Minha semana" />
+        <Label layoutX="488.0" layoutY="143.0" style="-fx-text-fill: #555555; -fx-font-size: 8.5px;" text="Horários cadastrados" />
 
         <Button fx:id="btnSeg" layoutX="130.0" layoutY="161.0" onAction="#selecionarSeg" prefHeight="22.0" prefWidth="85.0" style="-fx-background-color: #9364e8; -fx-text-fill: #ffffff; -fx-font-size: 10px; -fx-font-weight: bold; -fx-background-radius: 12;" text="Seg" />
-        <Button fx:id="btnTer" layoutX="220.0" layoutY="161.0" onAction="#selecionarTer" prefHeight="22.0" prefWidth="85.0" style="-fx-background-color: #ffffff; -fx-text-fill: rgb(117 89 157 / 0.1); -fx-border-color: rgb(0 0 0); -fx-border-radius: 12; -fx-background-radius: 12; -fx-font-size: 10px;" text="Ter" />
-        <Button fx:id="btnQua" layoutX="310.0" layoutY="161.0" onAction="#selecionarQua" prefHeight="22.0" prefWidth="85.0" style="-fx-background-color: #ffffff; -fx-text-fill: rgb(117 89 157 / 0.1); -fx-border-color: rgb(192 192 192 / 0.68); -fx-border-radius: 12; -fx-background-radius: 12; -fx-font-size: 10px;" text="Qua" />
-        <Button fx:id="btnQui" layoutX="400.0" layoutY="161.0" onAction="#selecionarQui" prefHeight="22.0" prefWidth="85.0" style="-fx-background-color: #ffffff; -fx-text-fill: rgb(117 89 157 / 0.1); -fx-border-color: rgb(192 192 192 / 0.68); -fx-border-radius: 12; -fx-background-radius: 12; -fx-font-size: 10px;" text="Qui" />
-        <Button fx:id="btnSex" layoutX="490.0" layoutY="161.0" onAction="#selecionarSex" prefHeight="22.0" prefWidth="85.0" style="-fx-background-color: #ffffff; -fx-text-fill: rgb(117 89 157 / 0.1); -fx-border-color: rgb(255 255 255 / 0.35); -fx-border-radius: 12; -fx-background-radius: 12; -fx-font-size: 10px;" text="Sex" />
+        <Button fx:id="btnTer" layoutX="220.0" layoutY="161.0" onAction="#selecionarTer" prefHeight="22.0" prefWidth="85.0" style="-fx-background-color: #ffffff; -fx-text-fill: #29252f; -fx-border-color: #c0c0c0; -fx-border-radius: 12; -fx-background-radius: 12; -fx-font-size: 10px;" text="Ter" />
+        <Button fx:id="btnQua" layoutX="310.0" layoutY="161.0" onAction="#selecionarQua" prefHeight="22.0" prefWidth="85.0" style="-fx-background-color: #ffffff; -fx-text-fill: #29252f; -fx-border-color: #c0c0c0; -fx-border-radius: 12; -fx-background-radius: 12; -fx-font-size: 10px;" text="Qua" />
+        <Button fx:id="btnQui" layoutX="400.0" layoutY="161.0" onAction="#selecionarQui" prefHeight="22.0" prefWidth="85.0" style="-fx-background-color: #ffffff; -fx-text-fill: #29252f; -fx-border-color: #c0c0c0; -fx-border-radius: 12; -fx-background-radius: 12; -fx-font-size: 10px;" text="Qui" />
+        <Button fx:id="btnSex" layoutX="490.0" layoutY="161.0" onAction="#selecionarSex" prefHeight="22.0" prefWidth="85.0" style="-fx-background-color: #ffffff; -fx-text-fill: #29252f; -fx-border-color: #c0c0c0; -fx-border-radius: 12; -fx-background-radius: 12; -fx-font-size: 10px;" text="Sex" />
 
-        <Label fx:id="lblDiaSelecionado" layoutX="130.0" layoutY="192.0" style="-fx-text-fill: rgb(0 0 0 / 0); -fx-font-size: 11px; -fx-font-weight: bold;" text="Segunda-feira" />
+        <Label fx:id="lblDiaSelecionado" layoutX="130.0" layoutY="192.0" style="-fx-text-fill: #1c1c1e; -fx-font-size: 11px; -fx-font-weight: bold;" text="Segunda-feira" />
 
-        <Label fx:id="lblHoraAula1" layoutX="138.0" layoutY="216.0" style="-fx-text-fill: rgb(117 89 157 / 0.1); -fx-font-size: 9.5px; -fx-font-weight: bold;" text="00:00 – 00:00" />
-        <Label fx:id="lblNomeAula1" layoutX="218.0" layoutY="212.0" style="-fx-text-fill: rgb(117 89 157 / 0.1); -fx-font-size: 11px; -fx-font-weight: bold;" text="Titulo" />
-        <Label fx:id="lblSalaAula1" layoutX="218.0" layoutY="227.0" style="-fx-text-fill: rgb(117 89 157 / 0.1); -fx-font-size: 8.5px;" text="Informação/Observação" />
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" layoutX="130.0" layoutY="212.0" prefHeight="120.0" prefWidth="446.0" style="-fx-background-color: transparent; -fx-background: transparent;">
+            <content>
+                <VBox fx:id="listaAulasDia" spacing="6.0" />
+            </content>
+        </ScrollPane>
 
-        <Label fx:id="lblHoraAula2" layoutX="138.0" layoutY="255.0" style="-fx-text-fill: rgb(117 89 157 / 0.1); -fx-font-size: 9.5px; -fx-font-weight: bold;" text="00:00 – 00:00" />
-        <Label fx:id="lblNomeAula2" layoutX="218.0" layoutY="251.0" style="-fx-text-fill: rgb(117 89 157 / 0.1); -fx-font-size: 11px; -fx-font-weight: bold;" text="Titulo" />
-        <Label fx:id="lblSalaAula2" layoutX="218.0" layoutY="266.0" style="-fx-text-fill: rgb(117 89 157 / 0.1); -fx-font-size: 8.5px;" text="Informação/Observação" />
+        <Line endX="576.0" layoutY="342.0" startX="130.0" stroke="#cccccc" />
 
-        <Line endX="576.0" layoutY="295.0" startX="130.0" stroke="#3A383E" />
-
-        <Label layoutX="130.0" layoutY="310.0" style="-fx-text-fill: rgb(117 89 157 / 0.1); -fx-font-size: 11px; -fx-font-weight: bold;" text="Editar horários" />
-        <Button layoutX="510.0" layoutY="308.0" onAction="#gerenciarHorarios" prefHeight="24.0" prefWidth="66.0" style="-fx-background-color: #9364e8; -fx-text-fill: white; -fx-border-color: rgb(69 66 74 / 0); -fx-border-radius: 12; -fx-background-radius: 12; -fx-font-size: 9.5px;" text="Editar" />
+        <Label layoutX="130.0" layoutY="356.0" style="-fx-text-fill: #1c1c1e; -fx-font-size: 11px; -fx-font-weight: bold;" text="Editar horários" />
+        <Button layoutX="510.0" layoutY="352.0" onAction="#gerenciarHorarios" prefHeight="24.0" prefWidth="66.0" style="-fx-background-color: #9364e8; -fx-text-fill: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-font-size: 9.5px; -fx-font-weight: bold; -fx-cursor: hand;" text="Editar" />
     </children>
 </AnchorPane>

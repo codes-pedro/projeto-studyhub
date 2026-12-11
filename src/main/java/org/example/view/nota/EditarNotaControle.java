@@ -6,57 +6,61 @@ import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-
-import java.util.List;
+import org.example.api.disciplina.controller.DisciplinaController;
+import org.example.api.disciplina.dto.DisciplinaResponse;
+import org.example.view.comum.Navegacao;
 
 public class EditarNotaControle {
 
     @FXML private TextField txtNomeAvaliacao;
     @FXML private TextField txtValorNota;
 
-    private List<String[]> listaNotas;
-    private String[] notaAtual;
+    private DisciplinaController disciplinaController;
+    private DisciplinaResponse disciplinaAtual;
+    private int unidade;
 
-    public void prepararDados(List<String[]> listaNotas, String[] notaAtual) {
-        this.listaNotas = listaNotas;
-        this.notaAtual = notaAtual;
+    public void prepararDados(DisciplinaController controller, DisciplinaResponse disciplina, int unidade) {
+        this.disciplinaController = controller;
+        this.disciplinaAtual = disciplina;
+        this.unidade = unidade;
 
-        txtNomeAvaliacao.setText(notaAtual[1]);
-        txtValorNota.setText(notaAtual[2]);
+        txtNomeAvaliacao.setText(unidade + "ª Unidade");
+        txtNomeAvaliacao.setEditable(false);
+
+        Double notaExistente = (unidade == 1)
+                ? disciplina.notaPrimeiraUnidade()
+                : disciplina.notaSegundaUnidade();
+        txtValorNota.setText(notaExistente != null ? String.valueOf(notaExistente) : "");
     }
 
     @FXML
     private void salvarEdicaoNota(ActionEvent event) {
-        String novoNome = txtNomeAvaliacao.getText().trim();
         String novaNotaStr = txtValorNota.getText().trim();
-
-        if (novoNome.isEmpty() || novaNotaStr.isEmpty()) {
-            mostrarAviso("Preencha o nome da avaliação e a nota.");
+        if (novaNotaStr.isEmpty()) {
+            Navegacao.mostrarAlerta(Alert.AlertType.WARNING, "Dados inválidos", null, "Informe a nota.");
             return;
         }
 
         try {
             double novaNota = Double.parseDouble(novaNotaStr.replace(",", "."));
-            if (novaNota < 0 || novaNota > 10) {
-                mostrarAviso("Informe uma nota entre 0 e 10.");
-                return;
-            }
-
-            notaAtual[1] = novoNome;
-            notaAtual[2] = String.valueOf(novaNota);
+            disciplinaController.atualizarUnidade(disciplinaAtual.idDisciplina(), unidade, novaNota);
             fechar(event);
-
         } catch (NumberFormatException e) {
-            mostrarAviso("Digite um valor numérico válido para a nota.");
+            Navegacao.mostrarAlerta(Alert.AlertType.WARNING, "Dados inválidos", null,
+                    "Digite um valor numérico válido para a nota.");
+        } catch (Exception e) {
+            Navegacao.mostrarAlerta(Alert.AlertType.ERROR, "Erro", "Não foi possível atualizar a nota", e.getMessage());
         }
     }
 
     @FXML
     private void excluirNota(ActionEvent event) {
-        if (listaNotas != null && notaAtual != null) {
-            listaNotas.remove(notaAtual);
+        try {
+            disciplinaController.atualizarUnidade(disciplinaAtual.idDisciplina(), unidade, null);
+            fechar(event);
+        } catch (Exception e) {
+            Navegacao.mostrarAlerta(Alert.AlertType.ERROR, "Erro", "Não foi possível remover a nota", e.getMessage());
         }
-        fechar(event);
     }
 
     @FXML
@@ -67,13 +71,5 @@ public class EditarNotaControle {
     private void fechar(ActionEvent event) {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.close();
-    }
-
-    private void mostrarAviso(String mensagem) {
-        Alert alerta = new Alert(Alert.AlertType.WARNING);
-        alerta.setTitle("Dados inválidos");
-        alerta.setHeaderText(null);
-        alerta.setContentText(mensagem);
-        alerta.showAndWait();
     }
 }

@@ -1,113 +1,120 @@
-package org.example.infra.modulos.service;
+package org.example.api.atividade.service;
 
-import java.util.concurrent.atomic.AtomicLong;
-import org.example.infra.modulos.dominio.Atividades;
-
-import java.sql.SQLException;
-import java.util.ArrayList;
+import java.time.LocalDate;
 import java.util.List;
-import org.example.infra.modulos.dto.AtividadeRequest;
-import org.example.infra.modulos.dto.AtividadeResponse;
-import org.example.infra.modulos.repository.AtividadeRepository;
+import org.example.api.atividade.dominio.Atividades;
+import org.example.api.atividade.dto.AtividadeRequest;
+import org.example.api.atividade.dto.AtividadeResponse;
+import org.example.api.atividade.repositorio.AtividadeRepositorio;
+import org.example.infra.exceptions.NaoEncontradoException;
 
+/**
+ * Regras de negócio para o módulo de atividades acadêmicas.
+ */
 public class AtividadeService {
 
-	private final List<Atividades> atividades = new ArrayList<>();
-	private final AtomicLong proximoId = new AtomicLong(1);
-	private final AtividadeRepository repository = new AtividadeRepository();
+    private final AtividadeRepositorio repositorio;
 
-	public AtividadeResponse criarAtividade(AtividadeRequest req) {
-		// validação dos atributos das atividades
-		if (req.titulo() == null || req.titulo().isBlank()) {
-			throw new IllegalArgumentException("O titulo é obrigatorio");
-		}
-		if (req.tipo() == null || req.tipo().isBlank()) {
-			throw new IllegalArgumentException("O tipo é obrigatorio");
-		}
-		if (req.idDisciplina() == null) {
-			throw new IllegalArgumentException("a disciplina é obrigatorio");
-		}
+    public AtividadeService() {
+        this(new AtividadeRepositorio());
+    }
 
-		try {
-			Long idGerado = repository.criarAtividade(req);
-			return new AtividadeResponse(idGerado, req.titulo(), req.tipo(), false, req.idDisciplina(), null,
-					req.dataEntrega(), req.prioridade());
+    public AtividadeService(AtividadeRepositorio repositorio) {
+        this.repositorio = repositorio;
+    }
 
-		} catch (SQLException e) {
-			throw new IllegalArgumentException("Erro ao criar atividade: ", e);
-		}
-	}
+    public AtividadeResponse criarAtividade(AtividadeRequest req) {
+        validarRequest(req);
+        String prioridade = (req.prioridade() == null || req.prioridade().isBlank())
+                ? "Normal"
+                : req.prioridade().trim();
+        Atividades nova = new Atividades(
+                req.titulo().trim(),
+                req.tipo().trim(),
+                req.idDisciplina(),
+                req.dataEntrega(),
+                prioridade
+        );
+        Atividades salva = repositorio.criarAtividade(nova);
+        return AtividadeResponse.fromEntity(salva);
+    }
 
-	public AtividadeResponse alterarAtividade(Long id, AtividadeRequest req) {
+    public AtividadeResponse alterarAtividade(Long id, AtividadeRequest req) {
+        buscarEntidadePorId(id);
+        validarRequest(req);
+        String prioridade = (req.prioridade() == null || req.prioridade().isBlank())
+                ? "Normal"
+                : req.prioridade().trim();
+        Atividades atualizada = new Atividades(
+                id,
+                req.titulo().trim(),
+                req.tipo().trim(),
+                false,
+                req.idDisciplina(),
+                null,
+                req.dataEntrega(),
+                prioridade
+        );
+        Atividades salva = repositorio.alterarAtividade(atualizada);
+        return AtividadeResponse.fromEntity(salva);
+    }
 
-		if (id == null) {
-			throw new IllegalArgumentException("A o id da atividade é obrigátorio");
-		}
-		if (req.titulo() == null || req.titulo().isBlank()) {
-			throw new IllegalArgumentException("O titulo é obrigatorio");
-		}
-		if (req.tipo() == null || req.tipo().isBlank()) {
-			throw new IllegalArgumentException("O tipo é obrigatorio");
-		}
-		if (req.idDisciplina() == null) {
-			throw new IllegalArgumentException("a disciplina é obrigatorio");
-		}
+    public AtividadeResponse alterarStatus(Long id, boolean status) {
+        buscarEntidadePorId(id);
+        Atividades salva = repositorio.alterarStatus(id, status);
+        return AtividadeResponse.fromEntity(salva);
+    }
 
-		try {
-			boolean atualizou = repository.alterarAtividade(id, req);
-			if (!atualizou) {
-				throw new IllegalArgumentException("Não foi possível alterar a atividade com id: " + id);
-			}
-			return new AtividadeResponse(id, req.titulo(), req.tipo(), false, req.idDisciplina(), null,
-					req.dataEntrega(), req.prioridade());
-		} catch (SQLException e) {
-			throw new IllegalArgumentException("Erro ao alterar a atividade com o id " + id + ":", e);
-		}
-	}
+    public void excluirAtividade(Long id) {
+        buscarEntidadePorId(id);
+        repositorio.excluirAtividade(id);
+    }
 
-	public void excluirAtividade(Long id) {
+    public List<AtividadeResponse> listarAtividades(Boolean status) {
+        return repositorio.listarAtividades(status).stream()
+                .map(AtividadeResponse::fromEntity)
+                .toList();
+    }
 
-		if (id == null) {
-			throw new IllegalArgumentException("o id da atividade é obrigatorio");
-		}
+    public AtividadeResponse buscarAtividadePorId(Long id) {
+        return AtividadeResponse.fromEntity(buscarEntidadePorId(id));
+    }
 
-		try {
-			boolean excluiu = repository.excluirAtividade(id);
-			if (!excluiu) {
-				throw new IllegalArgumentException("Não foi possível excluir a atividade com id: " + id);
-			}
-		} catch (SQLException e) {
-			throw new IllegalArgumentException("Erro ao excluir a atividade com o id " + id + ":", e);
-		}
-	}
+    public int contarPendentes() {
+        return repositorio.listarAtividades(false).size();
+    }
 
-	public List<AtividadeResponse> listarAtividades(Boolean status) {
+    public List<AtividadeResponse> listarProximasSemana() {
+        LocalDate hoje = LocalDate.now();
+        LocalDate limite = hoje.plusDays(7);
+        return repositorio.listarAtividades(false).stream()
+                .filter(a -> a.getDataEntrega() != null
+                        && !a.getDataEntrega().isBefore(hoje)
+                        && !a.getDataEntrega().isAfter(limite))
+                .map(AtividadeResponse::fromEntity)
+                .toList();
+    }
 
-		List<AtividadeResponse> atividades = new ArrayList<>();
-		try {
-			atividades = repository.listarAtividades(status);
-		} catch (SQLException e) {
-			throw new IllegalArgumentException("Erro ao listar as atividades:", e);
+    private Atividades buscarEntidadePorId(Long id) {
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("O ID da atividade é obrigatório.");
+        }
+        return repositorio.buscarPorId(id)
+                .orElseThrow(() -> new NaoEncontradoException("Atividade não encontrada."));
+    }
 
-		}
-		return atividades;
-	}
-
-	public AtividadeResponse buscarAtividadePorId(Long id) {
-
-		if (id == null) {
-			throw new IllegalArgumentException("O id da atividade é obrigatorio");
-		}
-
-		try {
-			AtividadeResponse atividade = repository.buscarid(id);
-			if (atividade == null) {
-				throw new IllegalArgumentException("Não foi possível encontrar a atividade com id: " + id);
-			}
-			return atividade;
-		} catch (SQLException e) {
-			throw new IllegalArgumentException("Erro ao buscar a atividade com o id " + id + ":", e);
-		}
-	}
-
+    private void validarRequest(AtividadeRequest req) {
+        if (req == null) {
+            throw new IllegalArgumentException("Dados da atividade não informados.");
+        }
+        if (req.titulo() == null || req.titulo().isBlank()) {
+            throw new IllegalArgumentException("O título é obrigatório.");
+        }
+        if (req.tipo() == null || req.tipo().isBlank()) {
+            throw new IllegalArgumentException("O tipo é obrigatório.");
+        }
+        if (req.idDisciplina() == null) {
+            throw new IllegalArgumentException("A disciplina é obrigatória.");
+        }
+    }
 }

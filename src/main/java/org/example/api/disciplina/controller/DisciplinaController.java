@@ -6,50 +6,52 @@ import org.example.api.disciplina.dto.DisciplinaResponse;
 import org.example.api.disciplina.repositorio.DisciplinaRepositorio;
 import org.example.api.disciplina.service.DisciplinaService;
 
-// Classe responsavel por receber as chamadas da interface e repassar para o service
+/**
+ * Fachada de entrada para operações de disciplina e notas utilizadas pelas telas.
+ */
 public class DisciplinaController {
-	private final DisciplinaService service;
 
-	public DisciplinaController() {
-		DisciplinaRepositorio repositorio = new DisciplinaRepositorio();
-		this.service = new DisciplinaService(repositorio);
-	}
+    private final DisciplinaService service;
 
-	public DisciplinaController(DisciplinaService service) {
-		this.service = service;
-	}
+    public DisciplinaController() {
+        this.service = new DisciplinaService(new DisciplinaRepositorio());
+    }
 
-	public DisciplinaResponse cadastrarDisciplina(String nomeDisciplina, String nomeProfessor, Double nota) {
-		DisciplinaRequest request = new DisciplinaRequest(nomeDisciplina, nomeProfessor, nota);
-		return service.cadastrarDisciplina(request);
-	}
+    public DisciplinaController(DisciplinaService service) {
+        this.service = service;
+    }
 
-	public List<DisciplinaResponse> listarTodas() {
-		return service.listarTodas();
-	}
+    public DisciplinaResponse cadastrarDisciplina(String nomeDisciplina, String nomeProfessor) {
+        DisciplinaRequest request = new DisciplinaRequest(nomeDisciplina, nomeProfessor, null, null);
+        return service.cadastrarDisciplina(request);
+    }
 
-	public List<DisciplinaResponse> buscarPorNome(String nomeDisciplina) {
-		return service.buscarPorNome(nomeDisciplina);
-	}
+    public List<DisciplinaResponse> listarTodas() {
+        return service.listarTodas();
+    }
 
-	public DisciplinaResponse buscarPorId(Long idDisciplina) {
-		return service.buscarPorId(idDisciplina);
-	}
+    public List<DisciplinaResponse> buscarPorNome(String termo) {
+        return service.buscarPorNome(termo);
+    }
 
-	public DisciplinaResponse atualizarDisciplina(Long idDisciplina, String nomeDisciplina, String nomeProfessor, Double nota) {
-		DisciplinaRequest request = new DisciplinaRequest(nomeDisciplina, nomeProfessor, nota);
-		return service.atualizarDisciplina(idDisciplina, request);
-	}
+    public DisciplinaResponse buscarPorId(Long idDisciplina) {
+        return service.buscarPorId(idDisciplina);
+    }
 
-	public DisciplinaResponse atualizarNota(Long idDisciplina, Double novaNota) {
-		return service.atualizarNota(idDisciplina, novaNota);
-	}
+    public DisciplinaResponse atualizarDisciplina(Long idDisciplina, String nomeDisciplina, String nomeProfessor) {
+        DisciplinaRequest request = new DisciplinaRequest(nomeDisciplina, nomeProfessor, null, null);
+        return service.atualizarDisciplina(idDisciplina, request);
+    }
 
-	public DisciplinaResponse calcularESalvarMediaAritmetica(Long idDisciplina, List<Double> notas) {
-		return service.calcularESalvarMediaAritmetica(idDisciplina, notas);
-	}
+    public DisciplinaResponse atualizarUnidade(Long idDisciplina, int unidade, Double novaNota) {
+        return service.atualizarUnidade(idDisciplina, unidade, novaNota);
+    }
 
-	public void deletarDisciplina(Long idDisciplina) {
-		service.deletarDisciplina(idDisciplina);
-	}
+    public Double calcularMediaGeral() {
+        return service.calcularMediaGeral();
+    }
+
+    public void deletarDisciplina(Long idDisciplina) {
+        service.deletarDisciplina(idDisciplina);
+    }
 }

@@ -1,168 +1,173 @@
 package org.example.view.atividade;
 
+import java.util.List;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
-
+import org.example.api.atividade.controller.AtividadeController;
+import org.example.api.atividade.dto.AtividadeResponse;
+import org.example.api.disciplina.controller.DisciplinaController;
+import org.example.api.disciplina.dto.DisciplinaResponse;
 import org.example.view.comum.Navegacao;
 
 public class AtividadesControle {
 
+    private static final String ESTILO_FILTRO_ATIVO =
+            "-fx-background-color: #9364E8; -fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;";
+    private static final String ESTILO_FILTRO_INATIVO =
+            "-fx-background-color: white; -fx-text-fill: #1c1c1e; -fx-font-size: 12px; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;";
+
+    @FXML private VBox listaAtividades;
+    @FXML private Label lblSemAtividades;
+    @FXML private Button btnTodas;
+    @FXML private Button btnPendentes;
+    @FXML private Button btnConcluidas;
+
+    private final AtividadeController atividadeController = new AtividadeController();
+    private final DisciplinaController disciplinaController = new DisciplinaController();
+    private Boolean filtroAtual = null;
+
     @FXML
-    private VBox listaAtividades;
+    public void initialize() {
+        atualizarBotoesFiltro();
+        carregarAtividades();
+    }
+
+    @FXML
+    private void filtrarTodas() {
+        filtroAtual = null;
+        atualizarBotoesFiltro();
+        carregarAtividades();
+    }
+
+    @FXML
+    private void filtrarPendentes() {
+        filtroAtual = false;
+        atualizarBotoesFiltro();
+        carregarAtividades();
+    }
+
+    @FXML
+    private void filtrarConcluidas() {
+        filtroAtual = true;
+        atualizarBotoesFiltro();
+        carregarAtividades();
+    }
+
+    private void atualizarBotoesFiltro() {
+        btnTodas.setStyle(filtroAtual == null ? ESTILO_FILTRO_ATIVO : ESTILO_FILTRO_INATIVO);
+        btnPendentes.setStyle(Boolean.FALSE.equals(filtroAtual) ? ESTILO_FILTRO_ATIVO : ESTILO_FILTRO_INATIVO);
+        btnConcluidas.setStyle(Boolean.TRUE.equals(filtroAtual) ? ESTILO_FILTRO_ATIVO : ESTILO_FILTRO_INATIVO);
+    }
 
     @FXML
     private void abrir() {
-
         try {
+            List<DisciplinaResponse> disciplinas = disciplinaController.listarTodas();
+            if (disciplinas.isEmpty()) {
+                Navegacao.mostrarAlerta(Alert.AlertType.WARNING, "Atenção", null,
+                        "Cadastre pelo menos uma disciplina antes de criar uma atividade.");
+                return;
+            }
 
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/view/atividade/AdicionarAtividade.fxml")
-            );
-
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/atividade/AdicionarAtividade.fxml"));
             Parent root = loader.load();
 
             NovaAtividadeControle controle = loader.getController();
-            controle.setAoSalvar(this::adicionarCard);
+            controle.prepararParaCriacao(atividadeController, disciplinas);
 
-            Stage janela = new Stage();
+            Stage janela = Navegacao.criarJanelaModal(root, listaAtividades, true);
             janela.setTitle("Nova atividade");
-            janela.initModality(Modality.APPLICATION_MODAL);
-            janela.setScene(new Scene(root));
             janela.setResizable(false);
             janela.showAndWait();
 
+            carregarAtividades();
         } catch (Exception e) {
-            e.printStackTrace();
-            mostrarErro("Não foi possível abrir a janela de atividades.");
+            Navegacao.mostrarAlerta(Alert.AlertType.ERROR, "Erro", "Não foi possível abrir a janela de atividades.", e.getMessage());
         }
     }
 
-
-    private void adicionarCard(String[] dados) {
+    public void abrirEdicao(AtividadeResponse atividade) {
         try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource(
-                            "/view/atividade/AtividadeAdicionada.fxml"
-                    )
-            );
+            List<DisciplinaResponse> disciplinas = disciplinaController.listarTodas();
 
-            Node card = loader.load();
-
-            AtividadeAdicionadaControle controle = loader.getController();
-            controle.setTelaPrincipal(this);
-            controle.setCard(card);
-
-            controle.setAoEditar(() -> abrirEdicao(dados, controle));
-
-            controle.preencherAtividade(
-                    dados[0],
-                    "Atividade acadêmica",
-                    dados[1],
-                    dados[2],
-                    dados[3],
-                    "Normal",
-                    "Pendente"
-            );
-
-            listaAtividades.getChildren().add(card);
-
-        } catch (Exception e) {
-            e.printStackTrace();
-            mostrarErro("Não foi possível adicionar o card.");
-        }
-    }
-
-    private void abrirEdicao(
-            String[] dados,
-            AtividadeAdicionadaControle cardControle) {
-
-        try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource(
-                            "/view/atividade/AdicionarAtividade.fxml"
-                    )
-            );
-
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/atividade/AdicionarAtividade.fxml"));
             Parent root = loader.load();
+
             NovaAtividadeControle controle = loader.getController();
-            controle.preencherCampos(dados);
-            controle.setAoSalvar(novosDados -> {
+            controle.prepararParaEdicao(atividadeController, disciplinas, atividade);
 
-                cardControle.preencherAtividade(
-                        novosDados[0],
-                        "Atividade acadêmica",
-                        novosDados[1],
-                        novosDados[2],
-                        novosDados[3],
-                        "Normal",
-                        "Pendente"
-                );
-
-            });
-
-            Stage janela = new Stage();
+            Stage janela = Navegacao.criarJanelaModal(root, listaAtividades, true);
             janela.setTitle("Editar atividade");
-            janela.initModality(Modality.APPLICATION_MODAL);
-            janela.setScene(new Scene(root));
             janela.setResizable(false);
             janela.showAndWait();
 
+            carregarAtividades();
         } catch (Exception e) {
-            e.printStackTrace();
-            mostrarErro("Não foi possível editar a atividade.");
+            Navegacao.mostrarAlerta(Alert.AlertType.ERROR, "Erro", "Não foi possível editar a atividade.", e.getMessage());
         }
     }
 
-    @FXML
-    private void abrirInicio() {
-        navegar("/view/inicio/Inicio.fxml");
+    public void alterarStatusAtividade(Long id, boolean concluida) {
+        try {
+            atividadeController.alterarStatus(id, concluida);
+            if (filtroAtual != null) {
+                carregarAtividades();
+            }
+        } catch (Exception e) {
+            Navegacao.mostrarAlerta(Alert.AlertType.ERROR, "Erro", "Não foi possível atualizar o status.", e.getMessage());
+            carregarAtividades();
+        }
     }
 
-    @FXML
-    private void abrirDisciplinas() {
-        navegar("/view/disciplina/Disciplinas.fxml");
+    public void excluirAtividade(Long id) {
+        try {
+            atividadeController.excluirAtividade(id);
+            carregarAtividades();
+        } catch (Exception e) {
+            Navegacao.mostrarAlerta(Alert.AlertType.ERROR, "Erro", "Não foi possível excluir a atividade.", e.getMessage());
+        }
     }
 
-    @FXML
-    private void abrirHorarios() {
-        navegar("/view/horario/Horarios.fxml");
+    private void carregarAtividades() {
+        listaAtividades.getChildren().clear();
+        try {
+            List<AtividadeResponse> atividades;
+            if (filtroAtual == null) {
+                atividades = atividadeController.mostrarTodas();
+            } else if (Boolean.FALSE.equals(filtroAtual)) {
+                atividades = atividadeController.mostrarPendentes();
+            } else {
+                atividades = atividadeController.mostrarConcluidas();
+            }
+
+            lblSemAtividades.setVisible(atividades.isEmpty());
+            lblSemAtividades.setManaged(atividades.isEmpty());
+
+            for (AtividadeResponse item : atividades) {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/atividade/AtividadeAdicionada.fxml"));
+                Node card = loader.load();
+
+                AtividadeAdicionadaControle controle = loader.getController();
+                controle.preencherAtividade(item, this);
+                listaAtividades.getChildren().add(card);
+            }
+        } catch (Exception e) {
+            lblSemAtividades.setVisible(true);
+            lblSemAtividades.setManaged(true);
+            Navegacao.mostrarAlerta(Alert.AlertType.ERROR, "Erro", "Não foi possível carregar as atividades.", e.getMessage());
+        }
     }
 
-    @FXML
-    private void abrirNotas() {
-        navegar("/view/nota/Notas.fxml");
-    }
-
-    @FXML
-    private void abrirAtividades() {
-        navegar("/view/atividade/Atividades.fxml");
-    }
-
-
-    private void navegar(String caminho) {
-
-        Navegacao.trocarTela(caminho, listaAtividades);
-    }
-
-    private void mostrarErro(String mensagem) {
-
-        Alert alerta = new Alert(Alert.AlertType.ERROR);
-
-        alerta.setTitle("Erro");
-        alerta.setHeaderText("Problema ao executar operação");
-        alerta.setContentText(mensagem);
-
-        alerta.showAndWait();
-    }
-
-    public void removerCard(Node card) {
-        listaAtividades.getChildren().remove(card);
-    }
+    @FXML private void abrirInicio() { Navegacao.trocarTela("/view/inicio/Inicio.fxml", listaAtividades); }
+    @FXML private void abrirDisciplinas() { Navegacao.trocarTela("/view/disciplina/Disciplinas.fxml", listaAtividades); }
+    @FXML private void abrirHorarios() { Navegacao.trocarTela("/view/horario/Horarios.fxml", listaAtividades); }
+    @FXML private void abrirNotas() { Navegacao.trocarTela("/view/nota/Notas.fxml", listaAtividades); }
+    @FXML private void abrirAtividades() { }
 }

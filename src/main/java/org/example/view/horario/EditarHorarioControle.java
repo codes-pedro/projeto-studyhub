@@ -1,24 +1,29 @@
 package org.example.view.horario;
 
+import java.util.List;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-
-import java.util.List;
+import org.example.api.disciplina.dto.DisciplinaResponse;
+import org.example.api.horario.controller.HorarioController;
+import org.example.api.horario.dto.HorarioResponse;
+import org.example.view.comum.Navegacao;
 
 public class EditarHorarioControle {
 
-    @FXML private ComboBox<String> cbSelecionarAula;
-    @FXML private TextField txtEditarTitulo;
+    @FXML private ComboBox<HorarioResponse> cbSelecionarAula;
+    @FXML private ComboBox<DisciplinaResponse> cbEditarDisciplina;
     @FXML private ComboBox<String> cbEditarDia;
     @FXML private TextField txtEditarHora;
     @FXML private TextField txtEditarObs;
 
-    private List<String[]> listaHorarios;
+    private HorarioController horarioController;
+    private List<DisciplinaResponse> disciplinas;
 
     @FXML
     public void initialize() {
@@ -31,15 +36,14 @@ public class EditarHorarioControle {
         );
     }
 
-    public void prepararDados(List<String[]> listaHorarios) {
-        this.listaHorarios = listaHorarios;
+    public void prepararDados(HorarioController controller, List<HorarioResponse> horarios, List<DisciplinaResponse> disciplinas) {
+        this.horarioController = controller;
+        this.disciplinas = disciplinas;
 
-        cbSelecionarAula.getItems().clear();
-        for (String[] h : listaHorarios) {
-            cbSelecionarAula.getItems().add(h[1] + " | " + h[2] + " - " + h[0]);
-        }
+        cbEditarDisciplina.getItems().setAll(disciplinas);
+        cbSelecionarAula.getItems().setAll(horarios);
 
-        if (!listaHorarios.isEmpty()) {
+        if (!horarios.isEmpty()) {
             cbSelecionarAula.getSelectionModel().selectFirst();
             carregarDadosAula();
         }
@@ -47,51 +51,63 @@ public class EditarHorarioControle {
 
     @FXML
     private void carregarDadosAula() {
-        int indice = cbSelecionarAula.getSelectionModel().getSelectedIndex();
-        if (indice >= 0 && indice < listaHorarios.size()) {
-            String[] selecionado = listaHorarios.get(indice);
-            txtEditarTitulo.setText(selecionado[0]);
-            cbEditarDia.setValue(selecionado[1]);
-            txtEditarHora.setText(selecionado[2]);
-            txtEditarObs.setText(selecionado[3]);
+        HorarioResponse selecionado = cbSelecionarAula.getValue();
+        if (selecionado == null) {
+            return;
         }
+        disciplinas.stream()
+                .filter(d -> d.idDisciplina().equals(selecionado.idDisciplina()))
+                .findFirst()
+                .ifPresent(cbEditarDisciplina::setValue);
+        cbEditarDia.setValue(selecionado.diaSemana());
+        txtEditarHora.setText(selecionado.horarioFormatado());
+        txtEditarObs.setText(selecionado.observacao() != null ? selecionado.observacao() : "");
     }
 
     @FXML
     private void salvarEdicao(ActionEvent event) {
-        int indice = cbSelecionarAula.getSelectionModel().getSelectedIndex();
-        if (indice < 0) return;
-
-        String novoTitulo = txtEditarTitulo.getText().trim();
+        HorarioResponse selecionado = cbSelecionarAula.getValue();
+        DisciplinaResponse novaDisciplina = cbEditarDisciplina.getValue();
         String novoDia = cbEditarDia.getValue();
         String novaHora = txtEditarHora.getText().trim();
         String novaObs = txtEditarObs.getText().trim();
 
-        if (novoTitulo.isEmpty() || novoDia == null || novaHora.isEmpty()) {
-            Alert alerta = new Alert(Alert.AlertType.WARNING);
-            alerta.setTitle("Campos obrigatórios");
-            alerta.setHeaderText(null);
-            alerta.setContentText("Preencha o título, o dia e o horário antes de salvar.");
-            alerta.showAndWait();
+        if (selecionado == null || novaDisciplina == null || novoDia == null || novaHora.isEmpty()) {
+            Navegacao.mostrarAlerta(Alert.AlertType.WARNING, "Campos obrigatórios", null,
+                    "Preencha disciplina, dia e horário antes de salvar.");
             return;
         }
 
-        String[] selecionado = listaHorarios.get(indice);
-        selecionado[0] = novoTitulo;
-        selecionado[1] = novoDia;
-        selecionado[2] = novaHora;
-        selecionado[3] = novaObs;
-
-        fechar(event);
+        try {
+            horarioController.atualizarHorario(selecionado.idHorario(), novaDisciplina.idDisciplina(), novoDia, novaHora, novaObs);
+            fechar(event);
+        } catch (Exception e) {
+            Navegacao.mostrarAlerta(Alert.AlertType.ERROR, "Erro", "Não foi possível atualizar o horário", e.getMessage());
+        }
     }
 
     @FXML
     private void excluirHorario(ActionEvent event) {
-        int indice = cbSelecionarAula.getSelectionModel().getSelectedIndex();
-        if (indice >= 0 && indice < listaHorarios.size()) {
-            listaHorarios.remove(indice);
-            fechar(event);
+        HorarioResponse selecionado = cbSelecionarAula.getValue();
+        if (selecionado == null) {
+            return;
         }
+
+        Alert confirmacao = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacao.setTitle("Excluir horário");
+        confirmacao.setHeaderText("Deseja excluir este horário?");
+        confirmacao.setContentText(selecionado.toString());
+
+        confirmacao.showAndWait().ifPresent(resposta -> {
+            if (resposta == ButtonType.OK) {
+                try {
+                    horarioController.deletarHorario(selecionado.idHorario());
+                    fechar(event);
+                } catch (Exception e) {
+                    Navegacao.mostrarAlerta(Alert.AlertType.ERROR, "Erro", "Não foi possível excluir o horário", e.getMessage());
+                }
+            }
+        });
     }
 
     @FXML

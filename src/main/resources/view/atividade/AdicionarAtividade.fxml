@@ -9,10 +9,10 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER_LEFT" spacing="12.0"
+<VBox alignment="CENTER_LEFT" spacing="10.0"
       prefWidth="380.0"
-      style="-fx-background-color: #e3e3e3;"
-      xmlns="http://javafx.com/javafx/17"
+      style="-fx-background-color: #ffffff; -fx-border-color: #9364E8; -fx-border-width: 1.5;"
+      xmlns="http://javafx.com/javafx/17.0.12"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="org.example.view.atividade.NovaAtividadeControle">
 
@@ -20,23 +20,33 @@
         <Insets top="20" right="20" bottom="20" left="20"/>
     </padding>
 
-    <Label text="Adicionar atividade"
-           style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+    <Label fx:id="lblTituloModal" text="Adicionar atividade"
+           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1c1c1e;"/>
 
-    <Label text="Título"/>
+    <Label text="Título" style="-fx-text-fill: #1c1c1e; -fx-font-weight: bold;"/>
     <TextField fx:id="txtTitulo"
-               promptText="Nome da atividade"/>
+               promptText="Nome da atividade"
+               style="-fx-background-color: #e3e3e3; -fx-text-fill: #1c1c1e; -fx-background-radius: 5;"/>
 
-    <Label text="Disciplina"/>
-    <TextField fx:id="txtDisciplina"
-               promptText="Nome da disciplina"/>
+    <Label text="Disciplina" style="-fx-text-fill: #1c1c1e; -fx-font-weight: bold;"/>
+    <ComboBox fx:id="cbDisciplina"
+              promptText="Selecione a disciplina"
+              prefWidth="340.0"
+              style="-fx-background-color: #e3e3e3; -fx-background-radius: 5;"/>
 
-    <Label text="Tipo de atividade"/>
+    <Label text="Tipo de atividade" style="-fx-text-fill: #1c1c1e; -fx-font-weight: bold;"/>
     <ComboBox fx:id="cbTipo"
               promptText="Selecione o tipo"
-              prefWidth="340.0"/>
+              prefWidth="340.0"
+              style="-fx-background-color: #e3e3e3; -fx-background-radius: 5;"/>
 
-    <Label text="Data de entrega"/>
+    <Label text="Prioridade" style="-fx-text-fill: #1c1c1e; -fx-font-weight: bold;"/>
+    <ComboBox fx:id="cbPrioridade"
+              promptText="Selecione a prioridade"
+              prefWidth="340.0"
+              style="-fx-background-color: #e3e3e3; -fx-background-radius: 5;"/>
+
+    <Label text="Data de entrega" style="-fx-text-fill: #1c1c1e; -fx-font-weight: bold;"/>
     <DatePicker fx:id="dpEntrega"
                 promptText="Selecione a data"
                 prefWidth="340.0"/>
@@ -44,11 +54,11 @@
     <HBox alignment="CENTER_RIGHT" spacing="10.0">
         <Button text="Cancelar"
                 onAction="#cancelar"
-                style="-fx-background-color: white;"/>
+                style="-fx-background-color: #e3e3e3; -fx-text-fill: #1c1c1e; -fx-background-radius: 6; -fx-cursor: hand;"/>
 
         <Button text="Salvar"
                 onAction="#salvarAtividade"
-                style="-fx-background-color: #9364E8; -fx-text-fill: white;"/>
+                style="-fx-background-color: #9364E8; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;"/>
     </HBox>
 
 </VBox>

@@ -3,22 +3,20 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="93.0" prefWidth="404.0" style="-fx-background-color: #ffffff; -fx-border-color: #9364E8; -fx-border-width: 1.5;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.view.disciplina.DisciplinaAdicionadaControle">
+<AnchorPane prefHeight="93.0" prefWidth="420.0" style="-fx-background-color: #f2eef9; -fx-border-color: #9364E8; -fx-border-width: 1.5; -fx-background-radius: 6; -fx-border-radius: 6;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.view.disciplina.DisciplinaAdicionadaControle">
    <children>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#b8bfc6" height="89.0" layoutX="3.0" stroke="TRANSPARENT" strokeType="INSIDE" width="400.0" />
-      <Label fx:id="lblNomeDisciplina" layoutX="14.0" layoutY="14.0" text="Disciplina">
+      <Label fx:id="lblNomeDisciplina" layoutX="14.0" layoutY="16.0" style="-fx-text-fill: #1c1c1e;" text="Disciplina">
          <font>
             <Font name="System Bold" size="18.0" />
-         </font></Label>
-      <Button layoutX="350.0" layoutY="31.0" onAction="#fecharJanela" prefHeight="26.0" prefWidth="47.0" rotate="90.0" style="-fx-background-color: transparent; -fx-text-fill: rgb(0 0 0 / 0); -fx-font-size: 13px; -fx-font-weight: bold;" text="   . . ." />
-      <Label fx:id="lblNomeProfessor" layoutX="14.0" layoutY="41.0" text="Professor">
+         </font>
+      </Label>
+      <Button AnchorPane.rightAnchor="10.0" layoutY="31.0" onAction="#fecharJanela" prefHeight="26.0" prefWidth="47.0" rotate="90.0" style="-fx-background-color: transparent; -fx-text-fill: #333333; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand;" text=" . . ." />
+      <Label fx:id="lblNomeProfessor" layoutX="14.0" layoutY="46.0" style="-fx-text-fill: #555555;" text="Professor">
          <font>
             <Font size="14.0" />
          </font>
       </Label>
    </children>
 </AnchorPane>
-

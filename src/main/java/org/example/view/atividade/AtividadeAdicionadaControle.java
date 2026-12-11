@@ -1,104 +1,83 @@
 package org.example.view.atividade;
 
+import java.time.format.DateTimeFormatter;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
-import javafx.scene.Node;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.Label;
 import javafx.scene.text.Text;
+import org.example.api.atividade.dto.AtividadeResponse;
 
 public class AtividadeAdicionadaControle {
 
-    @FXML
-    private Text tituloLabel;
+    private static final DateTimeFormatter DATA_FMT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-    @FXML
-    private Label descricaoLabel;
+    @FXML private Text tituloLabel;
+    @FXML private Label disciplinaLabel;
+    @FXML private Label tipoLabel;
+    @FXML private Label prioridadeLabel;
+    @FXML private Label dataLabel;
+    @FXML private CheckBox checkConcluida;
 
-    @FXML
-    private Label disciplinaLabel;
-
-    @FXML
-    private Label tipoLabel;
-
-    @FXML
-    private Label dataLabel;
-
-    private Node card;
-
+    private AtividadeResponse atividade;
     private AtividadesControle telaPrincipal;
 
-    @FXML
-    private CheckBox checkConcluida;
-
-    private Runnable aoEditar;
-
-    public void preencherAtividade(
-            String titulo,
-            String descricao,
-            String disciplina,
-            String tipo,
-            String data,
-            String prioridade,
-            String status) {
-
-        tituloLabel.setText(titulo);
-        descricaoLabel.setText(descricao);
-        disciplinaLabel.setText("Disciplina: " + disciplina);
-        tipoLabel.setText("Tipo: " + tipo);
-        dataLabel.setText("Entrega: " + data);
-    }
-
-    public void setTelaPrincipal(AtividadesControle telaPrincipal) {
+    public void preencherAtividade(AtividadeResponse atividade, AtividadesControle telaPrincipal) {
+        this.atividade = atividade;
         this.telaPrincipal = telaPrincipal;
-    }
 
-    public void setCard(Node card) {
-        this.card = card;
-    }
+        tituloLabel.setText(atividade.titulo());
+        String nomeDisc = (atividade.nomeDisciplina() != null && !atividade.nomeDisciplina().isBlank())
+                ? atividade.nomeDisciplina()
+                : "Sem disciplina";
+        disciplinaLabel.setText("Disciplina: " + nomeDisc);
+        tipoLabel.setText("Tipo: " + atividade.tipo());
+        prioridadeLabel.setText("Prioridade: " + (atividade.prioridade() != null ? atividade.prioridade() : "Normal"));
+        dataLabel.setText(atividade.dataEntrega() != null
+                ? "Entrega: " + atividade.dataEntrega().format(DATA_FMT)
+                : "Sem prazo");
 
-    @FXML
-    private void excluirAtividade() {
-        Alert confirmacao = new Alert(Alert.AlertType.CONFIRMATION);
-        confirmacao.setTitle("Excluir atividade");
-        confirmacao.setHeaderText("Deseja excluir esta atividade?");
-        confirmacao.setContentText("A atividade será removida da tela.");
+        checkConcluida.setOnAction(null);
+        checkConcluida.setSelected(atividade.status());
+        aplicarEstiloStatus(atividade.status());
 
-        confirmacao.showAndWait().ifPresent(resposta -> {
-            if (resposta == ButtonType.OK) {
-                telaPrincipal.removerCard(card);
+        checkConcluida.setOnAction(event -> {
+            boolean concluida = checkConcluida.isSelected();
+            aplicarEstiloStatus(concluida);
+            if (telaPrincipal != null) {
+                telaPrincipal.alterarStatusAtividade(atividade.id(), concluida);
             }
         });
     }
 
-    public void setAoEditar(Runnable aoEditar) {
-        this.aoEditar = aoEditar;
+    private void aplicarEstiloStatus(boolean concluida) {
+        tituloLabel.setStrikethrough(concluida);
+        tituloLabel.setStyle(concluida
+                ? "-fx-font-size: 15px; -fx-font-weight: bold; -fx-fill: #999999;"
+                : "-fx-font-size: 15px; -fx-font-weight: bold; -fx-fill: #333333;");
     }
 
     @FXML
     private void editarAtividade() {
-        if (aoEditar != null) {
-            aoEditar.run();
+        if (telaPrincipal != null && atividade != null) {
+            telaPrincipal.abrirEdicao(atividade);
         }
     }
 
     @FXML
-    private void initialize() {
-        checkConcluida.setOnAction(event -> {
+    private void excluirAtividade() {
+        if (telaPrincipal == null || atividade == null) {
+            return;
+        }
+        Alert confirmacao = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacao.setTitle("Excluir atividade");
+        confirmacao.setHeaderText("Deseja excluir esta atividade?");
+        confirmacao.setContentText(atividade.titulo());
 
-            boolean concluida = checkConcluida.isSelected();
-
-            tituloLabel.setStrikethrough(concluida);
-
-            if (checkConcluida.isSelected()) {
-                tituloLabel.setStyle("-fx-font-size: 16px;" + "-fx-font-weight: bold;" + "-fx-text-fill: #999999;" + "-fx-strikethrough: true;"
-                );
-
-            } else {
-                tituloLabel.setStyle("-fx-font-size: 16px;" + "-fx-font-weight: bold;" + "-fx-text-fill: #333333;" + "-fx-strikethrough: false;"
-                );
-
+        confirmacao.showAndWait().ifPresent(resposta -> {
+            if (resposta == ButtonType.OK) {
+                telaPrincipal.excluirAtividade(atividade.id());
             }
         });
     }

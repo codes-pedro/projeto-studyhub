@@ -1,4 +1,4 @@
-package org.example.infra.modulos.dto;
+package org.example.api.atividade.dto;
 import java.time.LocalDate;
 
 public record AtividadeRequest(

@@ -4,26 +4,27 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import org.example.api.disciplina.dto.DisciplinaRequest;
+import org.example.api.disciplina.controller.DisciplinaController;
 import org.example.api.disciplina.dto.DisciplinaResponse;
-import org.example.api.disciplina.service.DisciplinaService;
+import org.example.view.comum.Navegacao;
 
 public class EditarDisciplinaControle {
 
     @FXML private TextField txtRenomearPasta;
 
-    private DisciplinaService disciplinaService;
+    private DisciplinaController disciplinaController;
     private DisciplinaResponse disciplinaAtual;
 
     @FXML
     public void initialize() {
-        txtRenomearPasta.setStyle("-fx-background-color: #9e9e9e; -fx-text-fill: #1c1c1e; -fx-background-radius: 5;");
+        txtRenomearPasta.setStyle("-fx-background-color: #e3e3e3; -fx-text-fill: #1c1c1e; -fx-background-radius: 5;");
     }
 
-    public void prepararDados(DisciplinaService service, DisciplinaResponse disciplina) {
-        this.disciplinaService = service;
+    public void prepararDados(DisciplinaController controller, DisciplinaResponse disciplina) {
+        this.disciplinaController = controller;
         this.disciplinaAtual = disciplina;
         txtRenomearPasta.setText(disciplina.nomeDisciplina());
     }
@@ -33,26 +34,42 @@ public class EditarDisciplinaControle {
         String novoNome = txtRenomearPasta.getText().trim();
 
         if (novoNome.isEmpty()) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Campo obrigatório", "O nome da disciplina não pode ficar vazio.");
+            Navegacao.mostrarAlerta(Alert.AlertType.WARNING, "Campo obrigatório", null, "O nome da disciplina não pode ficar vazio.");
             return;
         }
 
         try {
-            DisciplinaRequest request = new DisciplinaRequest(novoNome, disciplinaAtual.nomeProfessor(), disciplinaAtual.nota());
-            disciplinaService.atualizarDisciplina(disciplinaAtual.idDisciplina(), request);
+            disciplinaController.atualizarDisciplina(
+                    disciplinaAtual.idDisciplina(),
+                    novoNome,
+                    disciplinaAtual.nomeProfessor()
+            );
             fechar(event);
         } catch (Exception e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Não foi possível atualizar a disciplina", e.getMessage()
-            );
+            Navegacao.mostrarAlerta(Alert.AlertType.ERROR, "Erro", "Não foi possível atualizar a disciplina", e.getMessage());
         }
     }
 
     @FXML
     private void excluirPasta(ActionEvent event) {
-        if (disciplinaAtual == null || disciplinaService != null) {
+        if (disciplinaAtual == null || disciplinaController == null) {
             return;
         }
-        fechar(event);
+        Alert confirmacao = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacao.setTitle("Excluir disciplina");
+        confirmacao.setHeaderText("Deseja excluir esta disciplina?");
+        confirmacao.setContentText(disciplinaAtual.nomeDisciplina());
+
+        confirmacao.showAndWait().ifPresent(resposta -> {
+            if (resposta == ButtonType.OK) {
+                try {
+                    disciplinaController.deletarDisciplina(disciplinaAtual.idDisciplina());
+                    fechar(event);
+                } catch (Exception e) {
+                    Navegacao.mostrarAlerta(Alert.AlertType.ERROR, "Erro", "Não foi possível excluir a disciplina", e.getMessage());
+                }
+            }
+        });
     }
 
     @FXML
@@ -61,21 +78,7 @@ public class EditarDisciplinaControle {
     }
 
     private void fechar(ActionEvent event) {
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();stage.close();
-    }
-    private void mostrarAlerta(
-            Alert.AlertType tipo,
-            String titulo,
-            String mensagem) {
-
-        Alert alerta = new Alert(tipo);
-
-        alerta.setTitle(titulo);
-        alerta.setHeaderText(null);
-        alerta.setContentText(
-                mensagem != null ? mensagem : "Erro desconhecido."
-        );
-
-        alerta.showAndWait();
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.close();
     }
 }
