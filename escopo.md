@@ -1,7 +1,8 @@
-# INTEGRANTES
+# Documento de Escopo — StudyHub
 
+## INTEGRANTES
 - Gabriela Inácio de Oliveira
-- Jarom Teodoro Mederios Nascimento
+- Jarom Teodoro Medeiros Nascimento
 - Jhonata Carvalho de Lima
 - José Ricardo Duarte do Nascimento
 - Kauã Henrique Leandro Lins
@@ -9,21 +10,15 @@
 - Lucas Figueiredo Cabral
 - Pedro Gabriel da Silva Carmo
 
-# NOME DO SISTEMA
+## NOME DO SISTEMA
+**StudyHub - Planejador Acadêmico Personalizado**
 
-StudyHub - Planejador Acadêmico Personalizado
+## DESCRIÇÃO
+O **StudyHub** é um sistema desktop desenvolvido em Java 17 com interface gráfica em JavaFX e persistência em banco de dados relacional PostgreSQL, destinado a centralizar e organizar a rotina de estudantes universitários. O software atua como um painel de controle integrado que permite gerenciar o cadastro de disciplinas, acompanhar a grade semanal de horários, controlar prazos e prioridades de atividades e registrar notas para o cálculo automático de médias, otimizando o acompanhamento do semestre acadêmico.
 
-# DESCRIÇÃO
-
-O StudyHub é um sistema desktop, desenvolvido em Java com programação orientada a objetos, destinado a centralizar e organizar a rotina de estudantes universitários, como os alunos de Análise e Desenvolvimento de Sistemas. O software atua como um painel de controle integrado que permite gerenciar o cadastro de disciplinas, acompanhar a grade de horários, controlar rigorosamente os prazos de projetos e registrar notas para o cálculo automático de médias. Seu objetivo é combater a desorganização, otimizar o acompanhamento do semestre e garantir que nenhuma entrega importante seja esquecida.
-
-# FUNCIONALIDADES
-
-- Gerenciar disciplinas: cadastrar, consultar, editar e excluir disciplinas e professores.
-- Gerenciar horários: montar e visualizar a grade horária semanal.
-- Gerenciar atividades: cadastrar tarefas, trabalhos e avaliações com descrições, categorias e prazos.
-- Definir prioridades: classificar atividades por nível de urgência.
-- Controlar notas: registrar notas e calcular médias das disciplinas.
-- Acompanhar atividades: atualizar status e consultar tarefas pendentes, em andamento ou concluídas.
-- Utilizar o Pomodoro: controlar sessões de estudo e pausas.
-- Visualizar o Dashboard: acompanhar atividades atrasadas e próximas entregas.
+## FUNCIONALIDADES
+- **Visualizar o Dashboard (Início):** acompanhar um resumo geral do semestre com total de disciplinas, atividades pendentes, média geral, próxima aula e próximas entregas.
+- **Gerenciar disciplinas:** cadastrar, consultar, editar e excluir disciplinas e professores responsáveis.
+- **Gerenciar horários:** montar, editar e visualizar a grade horária semanal vinculada às disciplinas.
+- **Gerenciar atividades:** cadastrar tarefas, trabalhos e avaliações com descrições, categorias, prazos e níveis de urgência/prioridade, além de acompanhar e atualizar seus status (pendente, em andamento ou concluída).
+- **Controlar notas:** selecionar disciplinas, registrar ou editar avaliações e calcular automaticamente as médias.
