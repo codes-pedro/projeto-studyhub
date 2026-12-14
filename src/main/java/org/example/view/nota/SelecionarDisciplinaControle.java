@@ -1,30 +1,37 @@
-package org.example.view.nota;
+package org.example.controleView.ControleNotas;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.layout.AnchorPane;
+import javafx.stage.Stage;
+import org.example.infra.modulos.dto.DisciplinaResponse;
 
 import java.util.List;
 import java.util.function.Consumer;
-import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
 
 public class SelecionarDisciplinaControle {
 
-    @FXML private VBox vboxDisciplinas;
+    @FXML private AnchorPane paneDropdown;
 
-    public void prepararDados(List<String> disciplinas, Consumer<String> aoSelecionar) {
-        vboxDisciplinas.getChildren().clear();
-        for (String disc : disciplinas) {
-            Button btn = new Button(disc);
-            btn.setMaxWidth(Double.MAX_VALUE);
-            btn.setPrefHeight(32.0);
+    public void prepararDados(List<DisciplinaResponse> disciplinas, Consumer<DisciplinaResponse> aoSelecionar) {
+        double y = 12.0;
+
+        for (DisciplinaResponse disc : disciplinas) {
+            Button btn = new Button(disc.nomeDisciplina());
+            btn.setLayoutX(14.0);
+            btn.setLayoutY(y);
+            btn.setPrefWidth(152.0);
+            btn.setPrefHeight(30.0);
             btn.setStyle("-fx-background-color: transparent; -fx-text-fill: #1c1c1e; -fx-font-size: 12px; -fx-font-weight: bold; -fx-cursor: hand;");
 
             btn.setOnAction(e -> {
                 aoSelecionar.accept(disc);
-                Stage stage = (Stage) vboxDisciplinas.getScene().getWindow();
+                Stage stage = (Stage) paneDropdown.getScene().getWindow();
                 stage.close();
             });
-            vboxDisciplinas.getChildren().add(btn);
+
+            paneDropdown.getChildren().add(btn);
+            y += 50.0;
         }
     }
 }

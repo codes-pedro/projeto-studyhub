@@ -1,63 +1,56 @@
-package org.example.view.nota;
+package org.example.controleView.ControleNotas;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Alert;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import org.example.api.disciplina.controller.DisciplinaController;
-import org.example.api.disciplina.dto.DisciplinaResponse;
-import org.example.view.comum.Navegacao;
+import org.example.infra.modulos.controller.DisciplinaController;
+import org.example.infra.modulos.dto.DisciplinaResponse;
 
 public class AdicionarNotaControle {
 
-    @FXML private ComboBox<String> cbUnidade;
+    @FXML private TextField txtNovaAvaliacao;
     @FXML private TextField txtNovaNota;
+    @FXML private TextField txtNovoPeso;
 
     private DisciplinaController disciplinaController;
     private DisciplinaResponse disciplinaAtual;
 
-    @FXML
-    public void initialize() {
-        cbUnidade.getItems().setAll("1ª Unidade", "2ª Unidade");
-    }
+    public void prepararDados(DisciplinaController disciplinaController, DisciplinaResponse disciplinaAtual) {
+        this.disciplinaController = disciplinaController;
+        this.disciplinaAtual = disciplinaAtual;
 
-    public void prepararDados(DisciplinaController controller, DisciplinaResponse disciplina) {
-        this.disciplinaController = controller;
-        this.disciplinaAtual = disciplina;
-
-        if (disciplina.notaPrimeiraUnidade() == null) {
-            cbUnidade.setValue("1ª Unidade");
-        } else if (disciplina.notaSegundaUnidade() == null) {
-            cbUnidade.setValue("2ª Unidade");
-        } else {
-            cbUnidade.setValue("1ª Unidade");
+        if (txtNovaAvaliacao != null && disciplinaAtual != null) {
+            txtNovaAvaliacao.setText(disciplinaAtual.nomeDisciplina());
         }
     }
 
     @FXML
     private void salvarNovaNota(ActionEvent event) {
-        String unidadeStr = cbUnidade.getValue();
         String notaStr = txtNovaNota.getText().trim();
 
-        if (unidadeStr == null || notaStr.isEmpty()) {
-            Navegacao.mostrarAlerta(Alert.AlertType.WARNING, "Dados inválidos", null,
-                    "Selecione a unidade e informe a nota.");
+        if (notaStr.isEmpty()) {
+            mostrarAviso("Preencha o valor da nota.");
             return;
         }
 
-        int unidade = unidadeStr.startsWith("1") ? 1 : 2;
         try {
             double nota = Double.parseDouble(notaStr.replace(",", "."));
-            disciplinaController.atualizarUnidade(disciplinaAtual.idDisciplina(), unidade, nota);
+
+            if (nota < 0 || nota > 10) {
+                mostrarAviso("Informe uma nota entre 0 e 10.");
+                return;
+            }
+
+            disciplinaController.atualizarNota(disciplinaAtual.idDisciplina(), nota);
             fechar(event);
+
         } catch (NumberFormatException e) {
-            Navegacao.mostrarAlerta(Alert.AlertType.WARNING, "Dados inválidos", null,
-                    "Digite um número válido para a nota (ex: 8.5).");
+            mostrarAviso("Digite apenas números válidos para a nota (ex: 8.5).");
         } catch (Exception e) {
-            Navegacao.mostrarAlerta(Alert.AlertType.ERROR, "Erro", "Não foi possível salvar a nota", e.getMessage());
+            mostrarAviso("Erro ao salvar nota: " + e.getMessage());
         }
     }
 
@@ -69,5 +62,13 @@ public class AdicionarNotaControle {
     private void fechar(ActionEvent event) {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.close();
+    }
+
+    private void mostrarAviso(String mensagem) {
+        Alert alerta = new Alert(Alert.AlertType.WARNING);
+        alerta.setTitle("Dados inválidos");
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensagem);
+        alerta.showAndWait();
     }
 }
