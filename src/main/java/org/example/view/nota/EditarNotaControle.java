@@ -1,4 +1,4 @@
-package org.example.controleView.ControleNotas;
+package org.example.view.nota;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -6,8 +6,9 @@ import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import org.example.infra.modulos.controller.DisciplinaController;
-import org.example.infra.modulos.dto.DisciplinaResponse;
+import org.example.api.disciplina.controller.DisciplinaController;
+import org.example.api.disciplina.dto.DisciplinaResponse;
+import org.example.view.comum.Navegacao;
 
 public class EditarNotaControle {
 
@@ -16,53 +17,49 @@ public class EditarNotaControle {
 
     private DisciplinaController disciplinaController;
     private DisciplinaResponse disciplinaAtual;
+    private int unidade;
 
-    public void prepararDados(DisciplinaController disciplinaController, DisciplinaResponse disciplinaAtual) {
-        this.disciplinaController = disciplinaController;
-        this.disciplinaAtual = disciplinaAtual;
+    public void prepararDados(DisciplinaController controller, DisciplinaResponse disciplina, int unidade) {
+        this.disciplinaController = controller;
+        this.disciplinaAtual = disciplina;
+        this.unidade = unidade;
 
-        txtNomeAvaliacao.setText(disciplinaAtual.nomeDisciplina());
+        txtNomeAvaliacao.setText(unidade + "ª Unidade");
         txtNomeAvaliacao.setEditable(false);
-        if (disciplinaAtual.nota() != null) {
-            txtValorNota.setText(String.valueOf(disciplinaAtual.nota()));
-        }
+
+        Double notaExistente = (unidade == 1)
+                ? disciplina.notaPrimeiraUnidade()
+                : disciplina.notaSegundaUnidade();
+        txtValorNota.setText(notaExistente != null ? String.valueOf(notaExistente) : "");
     }
 
     @FXML
     private void salvarEdicaoNota(ActionEvent event) {
         String novaNotaStr = txtValorNota.getText().trim();
-
         if (novaNotaStr.isEmpty()) {
-            mostrarAviso("Preencha o valor da nota.");
+            Navegacao.mostrarAlerta(Alert.AlertType.WARNING, "Dados inválidos", null, "Informe a nota.");
             return;
         }
 
         try {
             double novaNota = Double.parseDouble(novaNotaStr.replace(",", "."));
-            if (novaNota < 0 || novaNota > 10) {
-                mostrarAviso("Informe uma nota entre 0 e 10.");
-                return;
-            }
-
-            disciplinaController.atualizarNota(disciplinaAtual.idDisciplina(), novaNota);
+            disciplinaController.atualizarUnidade(disciplinaAtual.idDisciplina(), unidade, novaNota);
             fechar(event);
-
         } catch (NumberFormatException e) {
-            mostrarAviso("Digite um valor numérico válido para a nota.");
+            Navegacao.mostrarAlerta(Alert.AlertType.WARNING, "Dados inválidos", null,
+                    "Digite um valor numérico válido para a nota.");
         } catch (Exception e) {
-            mostrarAviso("Erro ao atualizar nota: " + e.getMessage());
+            Navegacao.mostrarAlerta(Alert.AlertType.ERROR, "Erro", "Não foi possível atualizar a nota", e.getMessage());
         }
     }
 
     @FXML
     private void excluirNota(ActionEvent event) {
         try {
-            if (disciplinaController != null && disciplinaAtual != null) {
-                disciplinaController.atualizarNota(disciplinaAtual.idDisciplina(), null);
-            }
+            disciplinaController.atualizarUnidade(disciplinaAtual.idDisciplina(), unidade, null);
             fechar(event);
         } catch (Exception e) {
-            mostrarAviso("Erro ao excluir nota: " + e.getMessage());
+            Navegacao.mostrarAlerta(Alert.AlertType.ERROR, "Erro", "Não foi possível remover a nota", e.getMessage());
         }
     }
 
@@ -74,13 +71,5 @@ public class EditarNotaControle {
     private void fechar(ActionEvent event) {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.close();
-    }
-
-    private void mostrarAviso(String mensagem) {
-        Alert alerta = new Alert(Alert.AlertType.WARNING);
-        alerta.setTitle("Dados inválidos");
-        alerta.setHeaderText(null);
-        alerta.setContentText(mensagem);
-        alerta.showAndWait();
     }
 }
